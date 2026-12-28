@@ -1,18 +1,248 @@
-# Masjid al-Haram 3D
+# Masjid al-Haram 3D · المسجد الحرام
 
-A 3D model of al-Masjid al-Haram that runs in the browser, built with three.js.
+A three-dimensional model of al-Masjid al-Haram in Makkah that runs in a web browser, with a guide to the ʿumrah in Arabic and English. Built with TypeScript and three.js. No account, plugin or server is needed.
 
-**Live:** https://nabilelnour15.github.io/masjid-al-haram-3d/
+**Open it:** https://nabilelnour15.github.io/masjid-al-haram-3d/
 
-## Run it locally
+The online version is rebuilt from the `main` branch of this repository, so it can lag behind work that has not been pushed yet.
+
+> **Please read first.** This is an independent project, not an official one. The Quranic and other inscriptions have not yet been checked by a qualified reader, and the ʿumrah guide has not been reviewed by a scholar. Do not rely on it for a religious ruling.
+
+## Contents
+
+- [What you can do](#what-you-can-do)
+- [Controls](#controls)
+- [Run it on your computer](#run-it-on-your-computer)
+- [Project structure](#project-structure)
+- [How the model was built](#how-the-model-was-built)
+- [Accuracy and limits](#accuracy-and-limits)
+- [Performance](#performance)
+- [References and resources](#references-and-resources)
+- [Licences and credits](#licences-and-credits)
+
+## What you can do
+
+**Explore**
+
+- The Kaaba with its cloth, belt, curtain, door, Black Stone, Mizab, Hijr Ismail and Maqam Ibrahim
+- The courtyard (mataf), its marble and sandstone arcades, the first floor and the roof
+- The minarets, the gates, the Abraj Al Bait clock tower and the town around
+- Halls inside the mosque, and the gallery between Safa and Marwa
+- Seven fixed views, a guided flight, free flight, and a search for places by name
+- A comparison mode that lays a real photograph over the matching view
+
+**Take part**
+
+- Walk the tawaf, seven rounds, among other pilgrims
+- Walk the saʿi, seven trips between Safa and Marwa
+- Join the prayer rows and follow the postures
+- Tap a spot to walk there
+
+**Learn**
+
+- An ʿumrah guide in eight steps, with the words said at each step, separate points for men and women, checklists, counters and short answers for when something goes wrong
+- A source link for the rulings in the guide
+
+**Set the scene**
+
+- Time of day with sun, moon and Makkah prayer times; night lighting
+- Rain and dust
+- A camera mode with aperture, shutter speed, ISO and focus, and saving a photograph
+- Arabic (right to left) or English, large text, light or dark menus
+
+## Controls
+
+Drag to look around; scroll or pinch to move closer. All actions are also in the menus.
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| `X` | Look around (orbit) | `H` | People on or off |
+| `F` | Walk freely | `R` | Prayer rows |
+| `Y` | Fly | `L` | Place names |
+| `B` | Tawaf | `N` | Day or night |
+| `I` | Saʿi | `K` | Raised Kiswah (as in the Hajj season) |
+| `J` | Pray in the rows | `C` | Compare with the photograph |
+| `M` | ʿUmrah guide | `G` | Camera panel |
+| `T` | Guided flight | `O` | Take a photograph |
+| `1`–`7` | Fixed views | `V` | Finest detail (strong computers) |
+| `Z` | High quality (soft shadows, reflections) | `0` | Automatic sharpness |
+| `U` | Hide all menus | `P` | Frame rate and scene size |
+| `Space` | Walk by itself, or pause the clock | `Esc` | Close or go back |
+
+While walking or flying: `W` `A` `S` `D` or the arrow keys move, `Shift` goes faster, and `E` / `Q` go up and down when flying. On a touch screen, use the on-screen pad or tap the floor.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.12 or newer and a browser with WebGL 2.
 
 ```
+git clone https://github.com/nabilelnour15/masjid-al-haram-3d.git
+cd masjid-al-haram-3d
 npm install
 npm run dev
 ```
 
-## Credits
+Then open http://localhost:5173.
 
-Built from photographs, maps and published measures; some parts are estimated.
-Authors and licences: [public/credits.html](public/credits.html). Full source list: [reference/SOURCES.md](reference/SOURCES.md).
-Textures and pictures made from CC BY-SA photographs are shared under CC BY-SA 4.0.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server with live reload |
+| `npm run build` | Type check, then build the site into `dist/` |
+| `npm run preview` | Serve the built site |
+
+### Publishing
+
+A push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which builds the site and publishes it with GitHub Pages. The `dist/` folder is static, so any static host can serve it. To serve it from a sub-folder, pass the path when building: `npm run build -- --base=/folder-name/`.
+
+## Project structure
+
+```
+index.html            page shell
+src/
+  main.ts             starts the app and connects the parts
+  world.ts            builds the scene
+  config.ts, plan.ts  dimensions and plan of the Kaaba
+  northplan.ts        plan of the northern expansion
+  controls.ts         orbit, walk, fly, tawaf and saʿi movement
+  goto.ts, links.ts   tap to walk; doors and stairs between places
+  ui.ts, ui.css       menus and panels
+  i18n.ts             Arabic and English
+  guide.ts            the ʿumrah guide
+  labels.ts           place names
+  heroes.ts           the seven fixed views
+  astro.ts, sky.ts    sun, moon, prayer times and sky
+  light.ts, gi.ts     lighting, including light calculated in advance
+  ao.ts               stored soft shading
+  lens.ts             camera, exposure, focus, reflections
+  lod.ts, geo.ts      levels of detail and mesh building
+  mats.ts             materials
+  sai.ts              the path of the saʿi
+  data/               text of the guide and the Arabic phrases
+  scene/              one file for each part of the mosque, the city and the people
+public/
+  tex/                compressed textures (KTX2)
+  bake/               shading and lighting calculated in advance
+  basis/              texture decoder
+  data/               building outlines from OpenStreetMap
+  ref/, ui/           comparison photographs and view thumbnails
+  credits.html        photo authors and licences
+reference/SOURCES.md  full list of sources
+```
+
+**Coordinates:** 1 unit = 1 metre. x points east, z south, y up. The origin is the centre of the Kaaba at mataf level (21.42252 N, 39.82618 E).
+
+The research files and the scripts that make the textures, baked lighting and test pictures are kept outside this repository. What is here is enough to run and build the app.
+
+## How the model was built
+
+1. **Plan and outlines** come from OpenStreetMap, and published figures give the main dimensions.
+2. **Heights and positions** were measured by solving the camera position of openly licensed photographs against known points.
+3. **Sacred text is never drawn or generated.** Lettering comes from straightened photographs of the real objects. Where no legible, openly licensed photograph exists, the panel is left plain.
+4. **Ornament** is either traced from licensed photographs, or computed (star patterns, lattices, marble streaks) after their look.
+5. **People** are faceless or have one shared general face, so nobody can be recognised.
+6. **Photographs without an open licence** were used only to compare shapes and colours. No texture or lettering was taken from them.
+
+The state shown is that of photographs dated from 2024 to 2026. The Kiswah hangs lowered by default; key `K` raises it as in the Hajj season.
+
+## Accuracy and limits
+
+This is a careful reconstruction, **not a survey**. Some values are published or mapped, many are estimated from photographs, and a few are unknown and filled with a plausible value.
+
+| Item | Value used | How sure |
+|---|---|---|
+| Kaaba sides (door, Hijr, rear, Yemeni to Black Stone) | 11.68, 9.90, 12.04, 10.18 m | Published |
+| Kaaba height | 13.1 m | Published; some sources print 15 m |
+| Belt | 0.97 m high | Published 0.95 m; position measured on photographs |
+| Curtain over the door | 3.33 × 6.35 m | No second source found |
+| Courtyard | 169 × 197 m | Mapped |
+| Minarets | 13: three of 89 m, ten of 139 m | Count published; tall height estimated |
+| Clock tower | 601 m | Published and mapped |
+| Gallery between Safa and Marwa | 394.5 m | Sources disagree (375 to 394.5 m) |
+
+Known gaps:
+
+- Parts of the belt on the south-west and north-west walls are plain gold, because no clear photograph was found.
+- Sizes inside the halls are estimated from people, doors and steps in photographs. The halls are samples, not the complete building.
+- The northern expansion is still being worked on.
+- The order of windows and doors along the outer walls is estimated.
+- Barriers, lanes, carpets and women's prayer places change often in reality.
+- Buildings far from the mosque are simple blocks.
+
+## Performance
+
+A computer with a dedicated graphics card is recommended. Measured in Microsoft Edge at 1920 × 1080 in December 2026:
+
+| Graphics | Courtyard views |
+|---|---|
+| NVIDIA GeForce MX350 | about 55 to 60 frames a second |
+| Intel Iris Xe, full resolution | about 14 to 21 frames a second |
+
+On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). Loading takes longer on the first visit. Performance on phones has not been measured.
+
+## References and resources
+
+The full list, with the author, date, licence and use of each file, is in [reference/SOURCES.md](reference/SOURCES.md).
+
+### Photographs and video
+
+- [Wikimedia Commons](https://commons.wikimedia.org), the source of the openly licensed photographs and videos. Authors and licences are on the [credits page](https://nabilelnour15.github.io/masjid-al-haram-3d/credits.html).
+- Clock tower textures: photographs by King Eliot and saudipics (CC BY-SA 4.0).
+
+### Maps and terrain
+
+- [OpenStreetMap](https://www.openstreetmap.org/copyright): outlines, courtyard, minarets, gates and buildings (ODbL 1.0)
+- Terrain Tiles on AWS (Mapzen, terrarium format): the hills
+- The public guide map of the northern expansion's ground floor: read for measurements only, not copied
+
+### Dimensions and facts
+
+- [Saudipedia: sides of the Kaaba](https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba)
+- [Arab News: belt and cloth](https://www.arabnews.pk/node/2119016)
+- [Al Jazeera: the Kaaba and the Kiswah](https://www.aljazeera.com/features/2026/5/25/whats-inside-the-kaaba-and-what-covers-it-the-story-of-the-kiswah)
+- [Guinness World Records: clock face](https://www.guinnessworldrecords.com/world-records/105132-largest-clock-face)
+- [Wikipedia: The Clock Towers](https://en.wikipedia.org/wiki/The_Clock_Towers)
+- [Saudipedia: Safa and Marwa](https://saudipedia.com/en/safa-and-marwa)
+- [Saudipedia: the third Saudi expansion](https://saudipedia.com/en/the-third-saudi-expansion-of-the-grand-mosque)
+- [Arab News: the King Fahd extension](https://www.arabnews.com/node/270914)
+
+### Prayer times
+
+- Umm al-Qura method: [praytimes.org](https://praytimes.org/docs/methods), [aladhan.com](https://aladhan.com/calculation-methods)
+- Checked against [globalprayertimes.org](https://globalprayertimes.org/saudi-arabia/mecca/timetable/)
+
+### The ʿumrah guide
+
+- [Ibn Baz: order of the rites and the Arabic wording](https://binbaz.org.sa/articles/196/%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9)
+- [Dar al-Ifta: rulings and rites of ʿumrah](https://www.dar-alifta.org/en/article/details/103/the-umrah-rulings-and-rites)
+- [Dorar al-Saniyyah: fiqh encyclopedia](https://dorar.net/feqhia/2988)
+- [IslamQA](https://islamqa.info/ar/answers/276924)
+- Hadith on [sunnah.com](https://sunnah.com/muslim:1218a)
+- [Quran.com](https://quran.com) for the verses named in the guide
+- [Saudi Ministry of Health: health rules for ʿumrah 1447H](https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf)
+- [Nusuk: ʿumrah permit](https://www.nusuk.sa/en/service/umrah-permit/)
+
+Official rules change. Check the current requirements before you travel.
+
+### Textures, fonts and software
+
+| Resource | Used for | Licence |
+|---|---|---|
+| [ambientCG](https://ambientcg.com) Marble012, Marble016, Rock030 | Marble and rock surfaces | CC0 |
+| [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) | Menus, Arabic and Latin | SIL OFL 1.1 |
+| [Amiri](https://fonts.google.com/specimen/Amiri) | Arabic phrases | SIL OFL 1.1 |
+| [three.js](https://threejs.org) | 3D rendering | MIT |
+| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | Fast ray casting | MIT |
+| [Basis Universal](https://github.com/BinomialLLC/basis_universal) | Texture decoding | Apache 2.0 |
+| [Vite](https://vite.dev) | Development server and build | MIT |
+| [TypeScript](https://www.typescriptlang.org) | Language | Apache 2.0 |
+
+## Licences and credits
+
+- **Photographs, and textures made from them:** credit is required for CC BY and CC BY-SA works. Textures and pictures made from CC BY-SA photographs are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [credits page](public/credits.html).
+- **Map data:** © OpenStreetMap contributors, ODbL 1.0.
+- **Fonts and libraries:** under their own licences, listed above.
+- **Source code:** no licence has been chosen yet, so all rights are reserved by the author.
+
+## Reporting a mistake
+
+Corrections are welcome, above all to inscriptions, to the guide and to dimensions. Please [open an issue](https://github.com/nabilelnour15/masjid-al-haram-3d/issues) and include a source.
