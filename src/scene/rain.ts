@@ -1,0 +1,14 @@
+import * as THREE from 'three';
+import { NOSHADOW } from '../light';
+/** falling rain and driven dust: thin streaks and soft specks that wrap around the camera */
+export class Rain {
+  private m: THREE.ShaderMaterial; private d: THREE.ShaderMaterial; private a: THREE.Mesh; private b: THREE.Mesh; private t = 0;
+  constructor(scene: THREE.Object3D) {
+    const mk = (n: number, quad: number[]) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(quad, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); const r = new Float32Array(n * 4); let s = 7; for (let i = 0; i < r.length; i++) { s = (s * 16807) % 2147483647; r[i] = s / 2147483647; } g.setAttribute('q', new THREE.InstancedBufferAttribute(r, 4)); g.instanceCount = n; return g; }, Q = [-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0];
+    const M = (v: string, f: string) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: { value: 0 }, k: { value: 0 }, l: { value: 1 } }, vertexShader: v, fragmentShader: f });
+    this.m = M('attribute vec4 q;uniform float t,k;varying float vA;void main(){vec3 B=vec3(26.,18.,26.);vec3 v=vec3(1.2,-(9.+q.w*2.),.5);vec3 p=mod(q.xyz*B+v*t-cameraPosition,B)-B*.5+cameraPosition;vec3 d=normalize(v),s=normalize(cross(d,cameraPosition-p));float z=length(cameraPosition-p);p+=s*position.x*(.0009+z*.00042)-d*position.y*.34;vA=step(q.w,k)*smoothstep(.5,2.5,z)*(1.-smoothstep(9.,13.,z))*step(.0,p.y);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}', 'uniform float l;varying float vA;void main(){if(vA<.01)discard;gl_FragColor=vec4(vec3(.62,.68,.74)*l,vA*.20);}');
+    this.d = M('attribute vec4 q;uniform float t,k;varying float vA;varying vec2 vU;void main(){vec3 B=vec3(34.,14.,34.);vec3 v=vec3(5.+q.w*3.,.5*sin(q.y*40.+t),2.);vec3 p=mod(q.xyz*B+v*t-cameraPosition,B)-B*.5+cameraPosition;float z=length(cameraPosition-p);vec4 e=viewMatrix*vec4(p,1.);vU=position.xy*vec2(1.,2.)-vec2(0.,1.);e.xy+=vU*(.006+q.w*.012);vA=k*smoothstep(.6,2.,z)*(1.-smoothstep(12.,17.,z));gl_Position=projectionMatrix*e;}', 'uniform float l;varying float vA;varying vec2 vU;void main(){float a=vA*(1.-smoothstep(.2,1.,length(vU)));if(a<.01)discard;gl_FragColor=vec4(vec3(.72,.56,.38)*l,a*.5);}');
+    this.a = new THREE.Mesh(mk(9000, Q), this.m); this.b = new THREE.Mesh(mk(2200, Q), this.d); for (const o of [this.a, this.b]) { o.frustumCulled = false; o.renderOrder = 20; o.visible = false; scene.add(o); NOSHADOW.push(o); }
+  }
+  update(_: THREE.Camera, dt: number, rain: number, dust: number, flood: number) { this.t += dt; const l = 1 - .45 * flood; this.a.visible = rain > .02; this.b.visible = dust > .3; for (const m of [this.m, this.d]) { m.uniforms.t.value = this.t; m.uniforms.l.value = l; } this.m.uniforms.k.value = rain; this.d.uniforms.k.value = (dust - .3) / .7; }
+}

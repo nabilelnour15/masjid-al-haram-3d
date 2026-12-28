@@ -1,0 +1,39 @@
+import * as THREE from 'three';
+import { Geo, M4, type P2 } from '../geo';
+import { U, mat } from '../mats';
+import { addParts, SMALL } from '../lod';
+import { fixWinding } from './kaaba';
+import { frames, latticeGeo } from './marble';
+import { MARBLE_RING, MARBLE_BAYS } from '../plan';
+import { START_ANGLE } from './people';
+/** The green light level with the Black Stone, by which pilgrims know where a round begins: two upright green tubes on a pier, below them the sign "Beginning of Tawaf" (the user's photograph 15, 27 Dec 2026).
+ *  The pier between the two arches of the bay on the start line is 1 m wide, as in the photograph (0.97 m, measured against a tube of 1.2 m). The height on the wall is ESTIMATED. */
+export function buildStartLight(scene: THREE.Object3D) {
+  const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), B = 15.03, F = frames(MARBLE_RING, MARBLE_BAYS, B, true), at = (m: THREE.Matrix4) => { const p = new THREE.Vector3(0, 0, 0).applyMatrix4(m); return Math.abs(wrap(Math.atan2(-p.z, p.x) - START_ANGLE)); }, f = F.reduce((a, b) => at(a.m) < at(b.m) ? a : b).m, z = .16, grp = new THREE.Group(); grp.name = 'startlight'; grp.applyMatrix4(f);
+  const steel = new Geo(), dark = new Geo(), white = new Geo(), tube = new Geo(), sgn = new Geo();
+  for (const x of [.10, .30]) { steel.box(x - .045, 5.72, z, x + .045, 6.98, z + .07, 1); tube.lathe(x, z + .115, [[0, 5.76], [.038, 5.765], [.038, 6.935], [0, 6.94]], 10); for (const y of [5.73, 6.93]) dark.box(x - .05, y - .02, z + .06, x + .05, y + .05, z + .16, 1); }
+  // pier: flat front .98 m wide, slanting sides with a sunk lattice field, courses of grey marble
+  { const ys = [3.8, 4.42, 4.94, 5.66, 6.38, 7.1, 7.72], pier = new Geo(), joint = new Geo(), lat = new Geo(), prof = (e: number): P2[] => [[-.86 - e, -.5], [-.86 - e, -.3], [-.49 - e * .5, z + e], [.49 + e * .5, z + e], [.86 + e, -.3], [.86 + e, -.5]];
+    const wall = (g: Geo, y0: number, y1: number, e: number) => { const a = prof(e); for (let i = 0; i < 5; i++) { const p = a[i], q = a[i + 1]; g.quad([p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]], p[0], y0, q[0], y1); } };
+    for (let i = 0; i + 1 < ys.length; i++) { wall(pier, ys[i], ys[i + 1] - .012, 0); wall(joint, ys[i + 1] - .012, ys[i + 1], -.012); } for (let i = 0; i < 4; i++) { const y = 7.72 + i * .13, e = .05 + i * .07, a = prof(e - .07), b = prof(e); wall(pier, y, y + .13, e); for (let k = 0; k < 5; k++) pier.quad([a[k][0], y, a[k][1]], [b[k][0], y, b[k][1]], [b[k + 1][0], y, b[k + 1][1]], [a[k + 1][0], y, a[k + 1][1]]); } { const e = prof(.26); pier.quad([e[1][0], 8.24, e[1][1]], [e[2][0], 8.24, e[2][1]], [e[3][0], 8.24, e[3][1]], [e[4][0], 8.24, e[4][1]]); } wall(pier, 3.78, 3.96, .05);
+    for (const s of [-1, 1]) { const q = new Geo(), f = new Geo(); q.quad([-.16, 4.6, .003], [.16, 4.6, .003], [.16, 7.0, .003], [-.16, 7.0, .003]); latticeGeo(f, -.15, 4.62, .008, .30, 2.36, 8); const M = new THREE.Matrix4().makeRotationY(s * Math.atan2(.46, .37)).setPosition(s * .675, 0, z - .23); joint.add(q, M); lat.add(f, M); }
+    for (const q of [pier, joint, lat]) { fixWinding(q); q.ao = new Float32Array(q.count).fill(1); } addParts(grp, [{ g: pier, m: mat('startpier', { color: 0xa9aeb0, rough: .38 }) }, { g: joint, m: mat('stairdark') }, { g: lat, m: mat('whitemetal') }], 'startpier'); }
+  // camera below the light on the left
+  white.lathe(-.16, z + .19, [[.02, 6.05], [.10, 6.04], [.105, 5.86], [.095, 5.85]], 16); dark.lathe(-.16, z + .19, [[0, 5.71], [.06, 5.735], [.09, 5.79], [.095, 5.855]], 16); white.box(-.20, 5.98, z, -.12, 6.03, z + .12, 1);
+  sgn.box(-.53, 4.99, z, .53, 5.61, z + .03, 1); for (const q of [steel, dark, white, tube, sgn]) { fixWinding(q); q.ao = new Float32Array(q.count).fill(1); }
+  addParts(grp, [{ g: steel, m: mat('screensteel') }, { g: dark, m: mat('stairdark') }, { g: white, m: mat('whitemetal') }, { g: sgn, m: mat('signback', { color: 0x4d5426, rough: .5 }) }], 'startcase');
+  const tm = new THREE.MeshStandardMaterial({ color: 0x0b2a16, roughness: .4, emissive: 0x22ff78, name: 'startlight' }), tb = new THREE.Mesh(tube.build(), tm); tb.name = 'starttubes'; grp.add(tb);
+  // sign: Kaaba with a circle of arrows, Arabic above English, a band of ornament on top
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 600; const g = c.getContext('2d')!, t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const draw = () => { g.fillStyle = '#4f5a24'; g.fillRect(0, 0, 1024, 600); g.fillStyle = '#5d6930'; g.fillRect(0, 0, 1024, 170); g.strokeStyle = '#8c9a52'; g.lineWidth = 5; for (let i = -1; i < 14; i++) for (const j of [0, 1]) { const x = i * 85 + j * 42, y = 42 + j * 85; for (const r of [0, Math.PI / 4]) { g.save(); g.translate(x, y); g.rotate(r); g.strokeRect(-27, -27, 54, 54); g.restore(); } } g.fillRect(0, 170, 1024, 4);
+    g.fillStyle = g.strokeStyle = '#f1f0e6'; g.lineWidth = 9; g.beginPath(); g.ellipse(170, 405, 112, 40, 0, -.25 * Math.PI, 1.55 * Math.PI); g.stroke(); g.beginPath(); g.moveTo(268, 352); g.lineTo(276, 392); g.lineTo(236, 384); g.fill(); g.fillStyle = '#4f5a24'; g.fillRect(118, 288, 104, 118); g.fillStyle = '#f1f0e6'; g.beginPath(); g.moveTo(112, 300); g.lineTo(170, 278); g.lineTo(228, 300); g.lineTo(228, 398); g.lineTo(170, 420); g.lineTo(112, 398); g.fill(); g.fillStyle = '#4f5a24'; g.beginPath(); g.moveTo(112, 326); g.lineTo(170, 344); g.lineTo(228, 326); g.lineTo(228, 338); g.lineTo(170, 356); g.lineTo(112, 338); g.fill();
+    g.fillStyle = '#f1f0e6'; g.textBaseline = 'middle'; g.textAlign = 'right'; g.direction = 'rtl'; g.font = '600 118px "Readex Pro", Tahoma, sans-serif'; g.fillText('بداية الطواف', 970, 318, 640); g.direction = 'ltr'; g.font = '600 66px "Readex Pro", Arial, sans-serif'; g.fillText('Beginning of Tawaf', 970, 470, 640); t.needsUpdate = true; };
+  draw(); document.fonts?.load('600 80px "Readex Pro"', 'بداية Beginning').then(draw).catch(() => { }); const sm = new THREE.MeshStandardMaterial({ map: t, roughness: .5, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .1, name: 'startsign' }), sp = new THREE.Mesh(new THREE.PlaneGeometry(1.06, .62), sm); sp.position.set(0, 5.3, z + .034); sp.name = 'startsign'; grp.add(sp);
+  // the light the tubes throw on the marble
+  const k = document.createElement('canvas'); k.width = k.height = 128; const h = k.getContext('2d')!, r = h.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.5)'); r.addColorStop(.7, 'rgba(255,255,255,.13)'); r.addColorStop(1, 'rgba(255,255,255,0)'); h.fillStyle = r; h.fillRect(0, 0, 128, 128);
+  const gm = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(k), color: 0x18d070, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, name: 'startglow' }), gl = new THREE.Mesh(new THREE.PlaneGeometry(.98, 3.4), gm); { const u = gl.geometry.attributes.uv; for (let i = 0; i < 4; i++) u.setX(i, (u.getX(i) * .98 - .49 - .2) / 2.4 + .5); } gl.position.set(0, 6.35, z + .012); gl.name = 'startglow'; gl.renderOrder = 2; grp.add(gl);
+  // from afar the tubes would be thinner than a pixel: a soft point of light keeps them visible, as the eye sees them
+  const far = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), gm.clone()); far.name = 'startfar'; far.applyMatrix4(M4(.2, 6.35, z + .25, 0, .7, 1.9, 1)); far.renderOrder = 3; grp.add(far);
+  tb.onBeforeRender = () => { const n = U.night.value; tm.emissiveIntensity = 1.6 + n * 1.6; sm.emissiveIntensity = .06 + .3 * n; gm.opacity = .32 + .55 * n; (far.material as THREE.MeshBasicMaterial).opacity = .35 + .45 * n; };
+  scene.add(grp); SMALL.push(...grp.children.filter(o => o.name.startsWith('startcase')));
+}

@@ -1,0 +1,14 @@
+# Only what is needed to build the site goes to GitHub
+/*
+!/.github/
+!/.gitignore
+!/README.md
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/src/
+!/public/
+!/reference/
+/reference/*
+!/reference/SOURCES.md
