@@ -4,7 +4,7 @@ import { DOOR, KAABA, MAQAM } from './config';
 import { HIJR_C } from './scene/hijr';
 import { x as tx, rtl, onLang } from './i18n';
 /** Names of the places. Positions come from the model itself (survey, photographs, OpenStreetMap). Gate numbers are given only where a news source confirms them. */
-export type Place = { id: string; en: string; ar: string; p: [number, number, number]; note: string; noteAr: string; near: number; far: number; cam?: [number, number, number]; group: 'k' | 'm' | 'g' | 'c' };
+export type Place = { id: string; en: string; ar: string; p: [number, number, number]; note: string; noteAr: string; near: number; far: number; cam?: [number, number, number]; group: 'k' | 'm' | 'h' | 'g' | 'c'; /** a hall or an upper floor one can walk in: which, and the spot and view there */ room?: 'fahd' | 'old' | 'third' | 'first' | 'roof' | 'sai'; at?: [number, number, number, number] };
 const { E, N, W, S } = kaabaCorners(), mid = (a: number[], b: number[], t: number, o = 0): [number, number] => { const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, l = Math.hypot(x, z); return [x + x / l * o, z + z / l * o]; }, tD = (DOOR.fromCorner + DOOR.w / 2) / KAABA.sideNE;
 const at = (q: [number, number] | number[], y: number): [number, number, number] => [q[0], y, q[1]];
 export const PLACES: Place[] = [
@@ -41,6 +41,13 @@ export const PLACES: Place[] = [
   { id: 'omar', en: 'Jabal Omar', ar: 'جبل عمر', p: [-440, 128, 300], note: 'Hotel district west of the mosque.', noteAr: 'حي فندقي غرب المسجد.', near: 100, far: 1600, cam: [-250, 85, 190], group: 'c' },
   { id: 'hilton', en: 'Makkah Towers', ar: 'أبراج مكة', p: [-262, 98, 335], note: 'Hotel wings with projecting wooden bay windows.', noteAr: 'أجنحة فندقية ذات رواشين خشبية بارزة.', near: 60, far: 1000, cam: [-205, 60, 235], group: 'c' },
 ];
+PLACES.push(
+  { id: 'hfahd', en: 'King Fahd hall', ar: 'توسعة الملك فهد من الداخل', p: [-150, 38, 78], note: 'Hall under three domes, with a gallery and ring-shaped chandeliers. Sizes estimated from photographs.', noteAr: 'قاعة تحت ثلاث قباب، لها شرفة وثريات دائرية. الأبعاد مقدّرة من الصور.', near: 60, far: 600, group: 'h', room: 'fahd', at: [0, 32, 0, -20] },
+  { id: 'hold', en: 'First Saudi halls', ar: 'أروقة التوسعة السعودية الأولى', p: [-28, 31, 132], note: 'Aisle of yellow and grey marble that opens to the courtyard. Sizes estimated from photographs.', noteAr: 'ممر من الرخام الأصفر والرمادي ينفتح على الصحن. الأبعاد مقدّرة من الصور.', near: 60, far: 600, group: 'h', room: 'old', at: [0, 20, 0, -40] },
+  { id: 'hthird', en: 'Corridor of lanterns', ar: 'ممر الفوانيس في التوسعة الثالثة', p: [-120, 50, -160], note: 'High corridor of the northern expansion. Sizes estimated from one photograph.', noteAr: 'ممر مرتفع في التوسعة الشمالية. الأبعاد مقدّرة من صورة واحدة.', near: 60, far: 700, group: 'h', room: 'third', at: [0, 40, 0, -40] },
+  { id: 'hfirst', en: 'First floor of the mataf', ar: 'الدور الأول للمطاف', p: [74, 15, -14], note: 'The Kaaba seen through the marble arches.', noteAr: 'الكعبة من بين الأقواس الرخامية.', near: 0, far: 260, group: 'h', room: 'first', at: [64.9, -27.3, 0, 0] },
+  { id: 'hroof', en: 'Roof of the mataf', ar: 'سطح المطاف', p: [40, 26, 88], note: 'The highest place for the tawaf, open to the sky.', noteAr: 'أعلى مكان للطواف، وهو مكشوف.', near: 0, far: 400, group: 'h', room: 'roof', at: [56, 66, 0, 0] },
+  { id: 'hsai', en: 'Between Safa and Marwah', ar: 'المسعى من الداخل', p: [122, 30, 20], note: 'The gallery in which the saʿi is walked.', noteAr: 'الرواق الذي يكون فيه السعي.', near: 60, far: 500, group: 'h', room: 'sai', at: [9, -20, 9, -60] });
 export class Labels {
   on = false; box = document.createElement('div'); private els: { p: Place; e: HTMLButtonElement; v: THREE.Vector3; a: number }[] = []; private ray = new THREE.Vector3(); onPick: (p: Place) => void = () => { }; open: string | null = null;
   constructor() { this.box.id = 'labels'; document.body.append(this.box); for (const p of PLACES) { const e = document.createElement('button'); e.type = 'button'; e.className = 'lab ' + p.group; e.onclick = () => { this.open = this.open === p.id ? null : p.id; this.onPick(p); e.blur(); }; this.box.append(e); this.els.push({ p, e, v: new THREE.Vector3(...p.p), a: 0 }); } this.write(); onLang(() => this.write()); }

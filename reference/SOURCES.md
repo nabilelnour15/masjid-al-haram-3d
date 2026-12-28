@@ -449,3 +449,45 @@ Icons were drawn for this project. The small pictures of the views are pictures 
 |---|---|---|
 | Streaks and slabs of the grey outer marble | 2023_43651f (Indonesiagood, CC BY 4.0) and 2015_898a41 (King Eliot, CC BY-SA 4.0), listed above, and photograph 10 of the user | Looked at only. The pattern is computed in `tools/stone9.py`; no pixels were taken |
 | Veins of the white marble, halls behind the arches, strength of the lamps | None | Estimated, see DECISIONS 115 to 121 |
+
+## Round 10: inside the mosque
+Found through Wikimedia Commons (230 files with an open licence were listed, the ones below were opened and looked at). They were used for shape, order and colour. **No texture, pattern or lettering was taken from them, and they are not part of the app.**
+
+| File | Author | Licence | Used for |
+|---|---|---|---|
+| [Inside Masjid al-Haram.jpg](https://commons.wikimedia.org/wiki/File:Inside_Masjid_al-Haram.jpg) | Swerveut (talk) | CC BY-SA 3.0 | Main pattern for the first Saudi halls: aisle, arches, bookshelves, chandelier, clock, ceiling, floor |
+| [Inside Masjid Ul Harram, Makkah Mukarma - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Inside_Masjid_Ul_Harram,_Makkah_Mukarma_-_panoramio.jpg) | Najamuddin Shahwani | CC BY 3.0 | Same halls |
+| [Masjid al-Haram, Mecca. Inside..jpg](https://commons.wikimedia.org/wiki/File:Masjid_al-Haram,_Mecca._Inside..jpg) | Mbasit | CC BY-SA 3.0 | Same halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-34.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-34.jpg) | Indonesiagood | CC BY 4.0 | Main pattern for the King Fahd hall, from its gallery |
+| [Masjidil Haram (Umroh Ramadhan 2023)-15.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-15.jpg) | Indonesiagood | CC BY 4.0 | King Fahd hall from the floor: dome, windows, two storeys |
+| [Masjidil Haram (Umroh Ramadhan 2023)-22.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-22.jpg) | Indonesiagood | CC BY 4.0 | Ring chandelier from below |
+| [Masjidil Haram (Umroh Ramadhan 2023)-7.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-7.jpg) | Indonesiagood | CC BY 4.0 | Low side halls: pillars, heads, arches |
+| [Masjidil Haram (Umroh Ramadhan 2023)-5.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-5.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-6.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-6.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-13.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-13.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-14.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-14.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-16.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-16.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-18.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-18.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-19.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-19.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Masjidil Haram (Umroh Ramadhan 2023)-20.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-20.jpg) | Indonesiagood | CC BY 4.0 | Low side halls |
+| [Interior scene Grand Mosque 1, Macca.jpg](https://commons.wikimedia.org/wiki/File:Interior_scene_Grand_Mosque_1,_Macca.jpg) | Md iet | CC BY-SA 4.0 | Low side halls |
+| [Interior scene Grand Mosque 2, Macca.jpg](https://commons.wikimedia.org/wiki/File:Interior_scene_Grand_Mosque_2,_Macca.jpg) | Md iet | CC BY-SA 4.0 | Low side halls |
+| [Interior scene Grand Mosque 3, Macca.jpg](https://commons.wikimedia.org/wiki/File:Interior_scene_Grand_Mosque_3,_Macca.jpg) | Md iet | CC BY-SA 4.0 | Low side halls |
+| [Interior of the Third Expansion.jpg](https://commons.wikimedia.org/wiki/File:Interior_of_the_Third_Expansion.jpg) | BlackHole360 | CC BY-SA 4.0 | Only pattern for the corridor of lanterns |
+| [Masjidil Haram (Umroh Ramadhan 2023)-36.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-36.jpg) | Indonesiagood | CC BY 4.0 | Opening between the floors of the mataf building; looked at, not built |
+| [Ka'bah dan Tempat Thawaf Lantai 2.jpg](https://commons.wikimedia.org/wiki/File:Ka%27bah_dan_Tempat_Thawaf_Lantai_2.jpg) | Imam Khairul Annas | CC BY-SA 3.0 | Works in the courtyard in 2013; looked at only |
+| [Masjidil Haram (Umroh Ramadhan 2023)-37.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-37.jpg) | Indonesiagood | CC BY 4.0 | View from an upper floor |
+| [Masjidil Haram (Umroh Ramadhan 2023)-3.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-3.jpg) | Indonesiagood | CC BY 4.0 | Front of a gate |
+| [Masjidil Haram (Umroh Ramadhan 2023)-35.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-35.jpg) | Indonesiagood | CC BY 4.0 | King Fahd Gate at night |
+| [طواف پہلی منزل.jpg](https://commons.wikimedia.org/wiki/File:%D8%B7%D9%88%D8%A7%D9%81_%D9%BE%DB%81%D9%84%DB%8C_%D9%85%D9%86%D8%B2%D9%84.jpg) | HolyArtThou | CC BY-SA 4.0 | Direction sign; looked at only |
+| [وضوخانہ مردانہ.jpg](https://commons.wikimedia.org/wiki/File:%D9%88%D8%B6%D9%88%D8%AE%D8%A7%D9%86%DB%81_%D9%85%D8%B1%D8%AF%D8%A7%D9%86%DB%81.jpg) | HolyArtThou | CC BY-SA 4.0 | Direction sign; looked at only |
+| [Masjidil Haram (Umroh Ramadhan 2023)-21.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-21.jpg) | Indonesiagood | CC BY 4.0 | Wall panel with a net of diamonds; looked at only |
+| [Masjidil Haram (Umroh Ramadhan 2023)-29.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-29.jpg) | Indonesiagood | CC BY 4.0 | Roof with three domes |
+| [Masjidil Haram (Umroh Ramadhan 2023)-30.jpg](https://commons.wikimedia.org/wiki/File:Masjidil_Haram_(Umroh_Ramadhan_2023)-30.jpg) | Indonesiagood | CC BY 4.0 | Roof with three domes |
+
+| Fact | Source |
+|---|---|
+| Third expansion: domes of the halls | https://saudigazette.com.sa/article/631277 (search result, page not opened in full) |
+| Third expansion: number of chandeliers and wall lights | https://saudipedia.com/en/the-third-saudi-expansion-of-the-grand-mosque (search result) |
+| King Fahd extension: about 500 marble columns, 18 gates, three domes | https://www.arabnews.com/node/270914 and https://www.arabnews.com/node/388260 (search results) |
+| Sizes of the halls | None found; estimated, see DECISIONS 122 |

@@ -1,6 +1,6 @@
 /** Arabic and English. Every text on screen is given in both languages where it is used: x('English', 'عربي'). A change of language redraws the controls at once, without loading the scene again. */
 export type Lang = 'en' | 'ar'; export type Two = readonly [en: string, ar: string];
-type Prefs = { lang?: Lang; big?: boolean; theme?: 'auto' | 'light' | 'dark'; seen?: boolean; hq?: boolean; pro?: boolean; who?: '' | 'm' | 'w' };
+type Prefs = { lang?: Lang; big?: boolean; theme?: 'auto' | 'light' | 'dark'; seen?: boolean; hq?: boolean; auto?: boolean; pro?: boolean; who?: '' | 'm' | 'w' };
 export const prefs: Prefs = (() => { try { const p = JSON.parse(localStorage.getItem('ui') ?? '{}'); return p && typeof p === 'object' ? p : {}; } catch { return {}; } })();
 export const savePrefs = (p: Prefs) => { Object.assign(prefs, p); try { localStorage.setItem('ui', JSON.stringify(prefs)); } catch { /* a private window keeps nothing */ } };
 export const I: { lang: Lang } = { lang: prefs.lang === 'ar' || prefs.lang === 'en' ? prefs.lang : /^ar\b/i.test(navigator.language) ? 'ar' : 'en' };

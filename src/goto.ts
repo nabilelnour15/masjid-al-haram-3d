@@ -6,16 +6,16 @@ import type { P2 } from './geo';
 /** Tap a spot and walk there, as in a street view: what lies under the finger, a free way to it, and the ring on the floor. */
 
 // ---- floors above the ground: the first floor of the mataf building and its roof. Heights are those of the model
-export type Deck = { id: 'first' | 'roof'; y: number; inner: P2[]; outer: P2[]; cols: [number, number, number][] };
-export const DECKS: Record<'first' | 'roof', Deck> = { first: { id: 'first', y: 12.6, inner: inset(MARBLE_RING, -1.75), outer: inset(MARBLE_RING, -12.2), cols: [] }, roof: { id: 'roof', y: 23.78, inner: inset(MARBLE_RING, 2.55), outer: inset(MARBLE_RING, -17), cols: [] } };
-export const onDeck = (d: Deck, x: number, z: number) => inPoly(x, z, d.outer) && !inPoly(x, z, d.inner) && !d.cols.some(c => (x - c[0]) ** 2 + (z - c[1]) ** 2 < (c[2] + .35) ** 2);
+export type Deck = { id: 'first' | 'roof'; y: number; inner: P2[]; outer: P2[]; cols: [number, number, number][]; free: (x: number, z: number) => boolean };
+const deck = (id: Deck['id'], y: number, a: number, b: number): Deck => { const d: Deck = { id, y, inner: inset(MARBLE_RING, a), outer: inset(MARBLE_RING, b), cols: [], free: (x, z) => inPoly(x, z, d.outer) && !inPoly(x, z, d.inner) && !d.cols.some(c => (x - c[0]) ** 2 + (z - c[1]) ** 2 < (c[2] + .35) ** 2) }; return d; };
+export const DECKS = { first: deck('first', 12.6, -2.4, -12.2), roof: deck('roof', 23.78, 2.55, -17) };
 
 export type Ground = { y: number; free: (x: number, z: number) => boolean; /** how far a tap reaches */ reach: number; step?: number };
 const tp = new THREE.Vector3();
 /** the ground a walker stands on now: a hall, an upper floor, the courtyard, or the squares outside */
 export function groundOf(p: THREE.Vector3, room: ((q: { x: number; z: number }, r?: number) => void) | null, deck: Deck | null): Ground {
   if (room) return { y: 0, reach: 130, free: (x, z) => { const q = { x, z }; room(q, .36); return Math.abs(q.x - x) + Math.abs(q.z - z) < .004; } };
-  if (deck) return { y: deck.y, reach: 190, free: (x, z) => onDeck(deck, x, z) };
+  if (deck) return { y: deck.y, reach: 190, free: deck.free };
   if (insideCourt(p.x, p.z)) return { y: 0, reach: 190, free: (x, z) => insideCourt(x, z) && !collide(tp.set(x, 1.6, z), .34) };
   return { y: 0, reach: 340, step: 1.6, free: (x, z) => walkable(x, z) && !insideCourt(x, z) };
 }
