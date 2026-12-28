@@ -490,4 +490,30 @@ Found through Wikimedia Commons (230 files with an open licence were listed, the
 | Third expansion: domes of the halls | https://saudigazette.com.sa/article/631277 (search result, page not opened in full) |
 | Third expansion: number of chandeliers and wall lights | https://saudipedia.com/en/the-third-saudi-expansion-of-the-grand-mosque (search result) |
 | King Fahd extension: about 500 marble columns, 18 gates, three domes | https://www.arabnews.com/node/270914 and https://www.arabnews.com/node/388260 (search results) |
-| Sizes of the halls | None found; estimated, see DECISIONS 122 |
+| Sizes of the King Fahd and first Saudi halls | None found; estimated, see DECISIONS 122 |
+
+## Round 11: northern expansion
+No picture, drawing or map of this list is stored in the project or shown in the app. Nothing was copied from them: positions were measured, shapes and colours were looked at, and every ornament is computed.
+
+| Used for | Source | Notes |
+|---|---|---|
+| Gates, screens, striped arches, piers, wall lanterns, open bays with galleries, roof lights from below, prayer halls, chandeliers, ceilings, floors | 20 photographs and a film of 23 seconds by the owner of this model, April 2026 | The newest and most important source of this round. People can be seen in the film, so it is not published |
+| Ground floor: halls, ways between them, rows of piers, escalators, lifts, nave | [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain) | Measured only. Fitted to eight mapped escalators: mean error 0.71 m, largest 1.2 m |
+| Escalators, roof lights, main dome | OpenStreetMap ways 949149629 to 949149641, 967545511 to 967545522, 556587834 | ODbL 1.0 |
+| Look of the nave under the main dome | [MAE, Shamiyah Haram Expansion](https://mae.com.sa/holy-haram-expansion-project/) | Seen only |
+
+Published figures. Where sources disagree, both are listed.
+
+| Fact | Figure | Source |
+|---|---|---|
+| Halls | 74 halls of 400 m², clear height 12.6 and 18.9 m, four columns of 1.8 m in each | [Construction Week, 2012](https://www.constructionweekonline.com/gallery/pics-18873-pictures-rmd-formwork-at-makkah-mosque-expansion), written during construction |
+| Middle corridor | 24 m wide, 26 m high | [Consultant's page](https://www.mohamedelfendi.com/technical-experience/shamiyah-haram-expansion-saudi-arabia) |
+| Gates | 59 m and 30 m wide | same page |
+| Main dome | 36, 36.5 or 38 m across | same page, Qafilah magazine, [Saudi Gazette](https://saudigazette.com.sa/article/513417); they disagree |
+| Height of the main dome | 60 m or 80 m | Construction Week, Qafilah; they disagree |
+| Fixed domes | four of 18 m | consultant's page |
+| Minarets | 135 m or 140 m | consultant's page, Construction Week; they disagree |
+| Area, worshippers | 320,000 m², 300,000 | [Saudipedia](https://saudipedia.com/en/the-third-saudi-expansion-of-the-grand-mosque) |
+| Chandeliers, wall lights, entrances | 1,020, 3,600, 188 | Saudipedia |
+| Mataf building | spans up to 26 × 25 m, front about 47 m, 18 escalators on each floor | [Argaam, 2014](https://www.argaam.com/ar/article/articledetail/id/1058054). The 47 m disagree with the 23.7 m measured on photographs for this model; the model was not changed |
+| Depth of the northern expansion | 380 m | [Al-Watan, 2013](https://www.alwatan.com.sa/article/199409) |

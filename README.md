@@ -27,7 +27,7 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 - The Kaaba with its cloth, belt, curtain, door, Black Stone, Mizab, Hijr Ismail and Maqam Ibrahim
 - The courtyard (mataf), its marble and sandstone arcades, the first floor and the roof
 - The minarets, the gates, the Abraj Al Bait clock tower and the town around
-- Halls inside the mosque, and the gallery between Safa and Marwa
+- Halls inside the mosque, the whole ground floor of the northern expansion, and the gallery between Safa and Marwa
 - Seven fixed views, a guided flight, free flight, and a search for places by name
 - A comparison mode that lays a real photograph over the matching view
 
@@ -162,8 +162,8 @@ This is a careful reconstruction, **not a survey**. Some values are published or
 Known gaps:
 
 - Parts of the belt on the south-west and north-west walls are plain gold, because no clear photograph was found.
-- Sizes inside the halls are estimated from people, doors and steps in photographs. The halls are samples, not the complete building.
-- The northern expansion is still being worked on.
+- Sizes inside the King Fahd and first Saudi halls are estimated from people, doors and steps in photographs. These two halls are samples, not the complete building.
+- Of the northern expansion only the ground floor can be walked on. Its plan is measured on the public guide map; the heights of the galleries, the inner doors and the number of lamps are estimated. The bands and roundels that carry sacred text in reality are left plain.
 - The order of windows and doors along the outer walls is estimated.
 - Barriers, lanes, carpets and women's prayer places change often in reality.
 - Buildings far from the mosque are simple blocks.
@@ -187,6 +187,7 @@ The full list, with the author, date, licence and use of each file, is in [refer
 
 - [Wikimedia Commons](https://commons.wikimedia.org), the source of the openly licensed photographs and videos. Authors and licences are on the [credits page](https://nabilelnour15.github.io/masjid-al-haram-3d/credits.html).
 - Clock tower textures: photographs by King Eliot and saudipics (CC BY-SA 4.0).
+- The northern expansion inside: photographs and a film taken by the owner of this project in April 2026. They are not published here.
 
 ### Maps and terrain
 
