@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { U, mat } from './mats';
 import { LodSet, COREPARTS, S } from './lod';
 import { SkyDome, SK, WEATHERS, Weather, sunColour } from './sky';
-import { sunAt, moonAt, sidereal, Day } from './astro';
+import { sunAt, moonAt, sidereal, makkahNow, Day } from './astro';
 /** objects that never take part in the shadow pass (crowd, rain, markers) */
 export const NOSHADOW: THREE.Object3D[] = [];
 const sm = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -25,7 +25,7 @@ export function withHaze(m: THREE.Material) { if (m.userData.haze || (m as THREE
 export const hazeAll = (o: THREE.Object3D) => o.traverse(x => { const m = (x as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(withHaze); });
 /** Sun, sky, floodlights and weather for any day and hour. */
 export class Light {
-  sun = new THREE.DirectionalLight(0xffffff, 3); dome: SkyDome; sky: THREE.Mesh; day: Day = { y: 2026, m: 6, d: 21 }; hour = 16.75; speed = 0; weather = 'clear'; W: Weather = { ...WEATHERS.clear }; private last = new THREE.Vector3(1e9, 0, 0); private lastR = 0; dirty = true;
+  sun = new THREE.DirectionalLight(0xffffff, 3); dome: SkyDome; sky: THREE.Mesh; day: Day = { y: 2026, m: 6, d: 21 }; hour = 16.75; speed = 0; /** exposure of the outside scene; the halls have their own */ exposure = 1; weather = 'clear'; W: Weather = { ...WEATHERS.clear }; private last = new THREE.Vector3(1e9, 0, 0); private lastR = 0; dirty = true;
   keyDir = new THREE.Vector3(0, 1, 0); alt = 30; az = 270; flood = 0; wet = 0; /** light level of the scene in EV at ISO 100, for the camera */ ev = 15; onNight: ((n: number) => void)[] = [];
   private pm: THREE.PMREMGenerator; private envS = new THREE.Scene(); private envT: THREE.WebGLRenderTarget | null = null; private tick = 1; private stale = true; private done = { h: -99, d: 0, w: '' }; private sunDirOld = new THREE.Vector3(); private wind = 0;
   get night() { return this.flood > .5; }
@@ -34,7 +34,8 @@ export class Light {
     const sh = this.sun.shadow; sh.mapSize.set(2048, 2048); sh.bias = -.0004; sh.normalBias = .035; sh.camera.near = 10; sh.camera.far = 700; this.sun.castShadow = true; scene.add(this.sun, this.sun.target);
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; this.step(0, true);
   }
-  setTime(h: number, day?: Day) { this.hour = ((h % 24) + 24) % 24; if (day) this.day = day; }
+  /** true while the clock shows the present moment in Makkah; any other time that is chosen ends it */ live = false; now() { const n = makkahNow(); this.setTime(n.h, n.day); this.live = true; this.speed = 1; }
+  setTime(h: number, day?: Day) { this.live = false; this.hour = ((h % 24) + 24) % 24; if (day) this.day = day; }
   setWeather(k: string, now = false) { this.weather = k; if (now) { this.W = { ...WEATHERS[k] }; this.wet = this.W.rain; } }
   /** advances the clock and the weather; heavier updates (sky table, reflections, shadow) are spread out */
   step(dt: number, force = false) {
@@ -48,7 +49,7 @@ export class Light {
     // key light: the sun, or the floodlight masts once the sun has gone
     const up = Math.max(...c) * dim, day = s.alt > -1.2; this.keyDir.set(...s.dir); if (!day) this.keyDir.set(.42, .80, -.42).normalize(); else if (this.keyDir.y < .03) { this.keyDir.y = .03; this.keyDir.normalize(); }
     if (day) { this.sun.color.setRGB(c[0], c[1], c[2]); this.sun.color.multiplyScalar(1 / Math.max(...c, .001)); this.sun.intensity = 4.6 * up; this.sun.shadow.intensity = 1; } else { this.sun.color.set(0xfff8ec); this.sun.intensity = 2.5 * (1 - sm(-6, -1.2, s.alt)); this.sun.shadow.intensity = .4; }
-    this.scene.environmentIntensity = .80 - .08 * F; FOG.uFogP.value.set(w.fog, 900 - 500 * w.dust, w.dust, F); FOG.uGrey.value = Math.max(0, Math.min(.9, w.cover * 1.4 - .55)); const n = F; U.night.value = n; U.glow.value.setRGB(1, .84 - .06 * n, .62 - .08 * n).multiplyScalar(.055 + .80 * n); this.r.toneMappingExposure = (.92 + .13 * n) * (1 + .55 * (1 - w.sun) * (1 - n) * (1 - w.dust));
+    this.scene.environmentIntensity = .80 - .08 * F; FOG.uFogP.value.set(w.fog, 900 - 500 * w.dust, w.dust, F); FOG.uGrey.value = Math.max(0, Math.min(.9, w.cover * 1.4 - .55)); const n = F; U.night.value = n; U.glow.value.setRGB(1, .84 - .06 * n, .62 - .08 * n).multiplyScalar(.055 + .80 * n); this.r.toneMappingExposure = this.exposure = (.92 + .13 * n) * (1 + .55 * (1 - w.sun) * (1 - n) * (1 - w.dust));
     const lg = mat('lampglass'); lg.opacity = .16 + .5 * n; lg.emissive.setRGB(1, .76, .43).multiplyScalar(3.2 * n); mat('bulb', { color: 0xfff6e6, rough: .4 }).emissive.setRGB(1, .74, .42).multiplyScalar(4 * n); mat('flood', { color: 0xfffaf0, rough: .4 }).emissive.setRGB(1, .95, .84).multiplyScalar(.12 + 3.6 * n);
     this.ev = curve([[-10, 8.3], [-4, 8.8], [0, 10.8], [5, 12.8], [15, 14.2], [30, 15]], s.alt) + (s.alt > 0 ? Math.log2(.18 + .82 * w.sun) : 0);
     if (this.sunDirOld.distanceTo(this.keyDir) > .006) { this.sunDirOld.copy(this.keyDir); this.dirty = true; }

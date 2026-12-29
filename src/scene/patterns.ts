@@ -59,3 +59,11 @@ export function nameAtlas(names: [string, string][]) {
   draw(); document.fonts?.load('600 70px "Readex Pro"', 'Salam باب').then(draw).catch(() => { });
   const m = mat('gatename', { color: 0xf0b63c, rough: .4, metal: .15, emissive: 0x3a2405 }); m.map = t; m.transparent = true; m.alphaTest = .1; m.userData.noShadow = true; return hook(m, () => { }, 'gatename');
 }
+/** signs with the number of a gate, in both ways of writing numerals; colours of the sign are ESTIMATED */
+let numM: { m: ReturnType<typeof mat>; cell: (n: number) => [number, number, number, number] } | null = null;
+export function numAtlas(nums: number[]) {
+  if (numM) return numM; const W = 1024, cw = 128, ch = 48, per = W / cw, N = nums.slice().sort((a, b) => a - b), H = 1024, [c, g] = canvas(W, H), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ar = (n: number) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const draw = () => { g.fillStyle = '#12342b'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle'; g.textAlign = 'center'; g.direction = 'ltr'; N.forEach((n, i) => { const x = i % per * cw, y = Math.floor(i / per) * ch; g.strokeStyle = '#c79a42'; g.lineWidth = 3; g.strokeRect(x + 4, y + 4, cw - 8, ch - 8); g.fillStyle = '#ffffff'; g.font = `600 ${n > 99 ? 25 : 30}px "Readex Pro", Tahoma, sans-serif`; g.fillText(String(n), x + 36, y + 26); g.fillText(ar(n), x + 92, y + 26); g.fillStyle = '#c79a42'; g.fillRect(x + 63, y + 12, 2, 24); }); t.needsUpdate = true; };
+  draw(); document.fonts?.load('600 29px "Readex Pro"', '١٢ 12').then(draw).catch(() => { }); const m = mat('gatenum', { color: 0xffffff, rough: .45 }); m.map = t; m.userData.noShadow = true; hook(m, () => { }, 'gatenum');
+  return numM = { m, cell: (n: number) => { const i = N.indexOf(n), x = i % per * cw, y = Math.floor(i / per) * ch; return [(x + 2) / W, 1 - (y + ch - 2) / H, (x + cw - 2) / W, 1 - (y + 2) / H]; } };
+}

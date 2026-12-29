@@ -22,12 +22,19 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 
 ## What you can do
 
+**Start**
+
+- First steps that take about a minute: each one waits until you have done it, and all of it can be skipped. The **?** button shows help for what you are doing at that moment
+- The model opens at the present date and time in Makkah
+- A small map with your place on it, and a list of places to go to
+
 **Explore**
 
 - The Kaaba with its cloth, belt, curtain, door, Black Stone, Mizab, Hijr Ismail and Maqam Ibrahim
 - The courtyard (mataf), its marble and sandstone arcades, the first floor and the roof
 - The minarets, the gates, the Abraj Al Bait clock tower and the town around
-- Halls inside the mosque, the whole ground floor of the northern expansion, and the gallery between Safa and Marwa
+- The whole ground floor inside: King Fahd expansion, the halls around the courtyard with the Kaaba in view, the northern expansion, and the gallery between Safa and Marwa
+- Every numbered gate, with its sign, to walk in and out
 - Seven fixed views, a guided flight, free flight, and a search for places by name
 - A comparison mode that lays a real photograph over the matching view
 
@@ -54,6 +61,19 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 
 Drag to look around; scroll or pinch to move closer. All actions are also in the menus.
 
+**On a phone or tablet**
+
+| To do this | Do that |
+|---|---|
+| Look around | Move one finger on the picture |
+| Look by moving the device | Tap the button with the small phone, lower right. An iPhone asks for permission first |
+| Go down to the ground | Tap **Walk**, or tap a spot twice |
+| Walk | Tap the floor, or push the green circle with the left thumb; farther is faster |
+| Fly | Tap **Fly**. The green circle flies where you look, **Up** and **Down** change the height, two fingers apart fly forward. The higher, the faster |
+| See more of the picture | The small arrow folds a panel or bar down to its title; the title can also be pulled down |
+
+**With mouse and keyboard**
+
 | Key | Action | Key | Action |
 |---|---|---|---|
 | `X` | Look around (orbit) | `H` | People on or off |
@@ -69,7 +89,7 @@ Drag to look around; scroll or pinch to move closer. All actions are also in the
 | `U` | Hide all menus | `P` | Frame rate and scene size |
 | `Space` | Walk by itself, or pause the clock | `Esc` | Close or go back |
 
-While walking or flying: `W` `A` `S` `D` or the arrow keys move, `Shift` goes faster, and `E` / `Q` go up and down when flying. On a touch screen, use the on-screen pad or tap the floor.
+While walking or flying: `W` `A` `S` `D` or the arrow keys move, `Shift` goes faster, and `E` / `Q` go up and down when flying.
 
 ## Run it on your computer
 
@@ -162,7 +182,8 @@ This is a careful reconstruction, **not a survey**. Some values are published or
 Known gaps:
 
 - Parts of the belt on the south-west and north-west walls are plain gold, because no clear photograph was found.
-- Sizes inside the King Fahd and first Saudi halls are estimated from people, doors and steps in photographs. These two halls are samples, not the complete building.
+- The plan of the King Fahd expansion and of the halls around the courtyard is measured on the public guide map. Heights, ceilings, lamps and service rooms are estimated.
+- The main gates are all built in the manner of the King Abdullah Gate. In reality the older ones differ in detail. The doorways of the smaller gates have an estimated form; their numbers and places follow the guide map.
 - Of the northern expansion only the ground floor can be walked on. Its plan is measured on the public guide map; the heights of the galleries, the inner doors and the number of lamps are estimated. The bands and roundels that carry sacred text in reality are left plain.
 - The order of windows and doors along the outer walls is estimated.
 - Barriers, lanes, carpets and women's prayer places change often in reality.
@@ -177,7 +198,7 @@ A computer with a dedicated graphics card is recommended. Measured in Microsoft 
 | NVIDIA GeForce MX350 | about 55 to 60 frames a second |
 | Intel Iris Xe, full resolution | about 14 to 21 frames a second |
 
-On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). Loading takes longer on the first visit. Performance on phones has not been measured.
+On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). Loading takes longer on the first visit. Performance on phones has not been measured, and the view that follows the phone has been tested with simulated sensor readings only.
 
 ## References and resources
 
@@ -193,7 +214,7 @@ The full list, with the author, date, licence and use of each file, is in [refer
 
 - [OpenStreetMap](https://www.openstreetmap.org/copyright): outlines, courtyard, minarets, gates and buildings (ODbL 1.0)
 - Terrain Tiles on AWS (Mapzen, terrarium format): the hills
-- The public guide map of the northern expansion's ground floor: read for measurements only, not copied
+- [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain): plan of the ground floor and gate numbers, read for measurements only, not copied
 
 ### Dimensions and facts
 

@@ -517,3 +517,23 @@ Published figures. Where sources disagree, both are listed.
 | Chandeliers, wall lights, entrances | 1,020, 3,600, 188 | Saudipedia |
 | Mataf building | spans up to 26 × 25 m, front about 47 m, 18 escalators on each floor | [Argaam, 2014](https://www.argaam.com/ar/article/articledetail/id/1058054). The 47 m disagree with the 23.7 m measured on photographs for this model; the model was not changed |
 | Depth of the northern expansion | 380 m | [Al-Watan, 2013](https://www.alwatan.com.sa/article/199409) |
+
+## Round 12: King Fahd expansion, halls around the courtyard, gates
+
+| Used for | Source | Note |
+|---|---|---|
+| Columns, domes, piers, rooms, escalators and ways of the ground floor; places and numbers of 136 gate signs | [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain), link given by the owner of this model | Measured only. The picture is not stored |
+| Outer walls and minarets that the gates stand on | OpenStreetMap, as before | ODbL 1.0 |
+| Look of columns, arches, domes, ceiling and gates | Photographs of round 10 and the owner's photographs 9 and 11 | No new pictures |
+
+Gate numbers where sources disagree: Al-Fath 30 and Umrah 40 on the guide map, 45 and 62 on some web pages. The guide map is followed.
+
+## Round 13: ease of use
+
+| Used for | Source | Note |
+|---|---|---|
+| First steps by doing, short, with skip | [Mobile Tutorials, NN/g 2020](https://www.nngroup.com/articles/mobile-tutorials/) | 70 people, 4 apps: 91 % success with tutorial cards, 94 % without (no significant difference); tasks felt harder after the cards |
+| Help for the present mode, first steps can be called up again | [Onboarding Tutorials vs. Contextual Help, NN/g 2023](https://www.nngroup.com/articles/onboarding-tutorials/) | |
+| Fold and close buttons, Back closes the panel | [Bottom Sheets, NN/g 2023](https://www.nngroup.com/articles/bottom-sheet/) | |
+| Visible controls with words, people without game experience | [Usability of Augmented Reality, NN/g 2022](https://www.nngroup.com/articles/ar-ux-guidelines/) | 11 participants |
+| View that follows the phone | [MDN, requestPermission](https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static), [web.dev, Device orientation](https://web.dev/articles/device-orientation) | Needs https and a tap on iPhones |
