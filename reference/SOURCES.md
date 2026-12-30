@@ -537,3 +537,15 @@ Gate numbers where sources disagree: Al-Fath 30 and Umrah 40 on the guide map, 4
 | Fold and close buttons, Back closes the panel | [Bottom Sheets, NN/g 2023](https://www.nngroup.com/articles/bottom-sheet/) | |
 | Visible controls with words, people without game experience | [Usability of Augmented Reality, NN/g 2022](https://www.nngroup.com/articles/ar-ux-guidelines/) | 11 participants |
 | View that follows the phone | [MDN, requestPermission](https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static), [web.dev, Device orientation](https://web.dev/articles/device-orientation) | Needs https and a tap on iPhones |
+
+## Round 14: first floor and voice guide
+
+| Used for | Source | Note |
+|---|---|---|
+| Plan of the first floor: columns, way of tawaf, links, bridges, escalators | [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain), first-floor layer, link given by the owner of this model | Measured only. The picture is not stored |
+| First sight of the Kaaba, report from ʿUmar | [Dorar](https://dorar.net/h/LZIU5sBL) (Arabic) | Doubted by al-Dhahabi |
+| First sight of the Kaaba, report through Makhul | [Dorar](https://dorar.net/h/oHP7aIfi) (Arabic) | Broken chain, al-Bayhaqi |
+| No fixed words are proven for this moment | [Dorar, Ibn Baz](https://dorar.net/h/rtYyLLpt), [IslamQA 109252](https://islamqa.info/ar/answers/109252) (Arabic) | Said in the guide |
+| Duʿāʾ at Zamzam, reported from Ibn ʿAbbas | [Islamweb](https://www.islamweb.net/ar/fatwa/101955), [IslamQA 150368](https://islamqa.info/ar/answers/150368) (Arabic) | |
+| Duʿāʾ on leaving the mosque | [Sahih Muslim 713, Dorar](https://dorar.net/h/GKFx5lgu) (Arabic) | |
+| Voice of the guide, 163 lines | [Google AI Studio](https://aistudio.google.com/generate-speech), Gemini 3.8 Flash TTS, voice "Elio", made 2026-12-30 | Computer voice. Made with the free access of the owner's account |

@@ -37,7 +37,7 @@ export type Mode = 'orbit' | 'walk' | 'fly' | 'tawaf' | 'pray' | 'sai';
 export class Controls {
   orbit: OrbitControls; mode: Mode = 'orbit'; keys = new Set<string>(); yaw = 0; pitch = 0; private vel = new THREE.Vector3(); crowd: Crowd | null = null; smooth = 9;
   /** the visitor on the path of the tawaf */
-  taw = { ang: START_ANGLE, lane: 5, v: 0, auto: false, behind: false, turned: 0, look: new THREE.Vector2(), step: 0, done: false }; seat: { x: number; z: number; a: number } | null = null; private dist = 4.4;
+  taw = { ang: START_ANGLE, lane: 5, v: 0, auto: false, behind: false, turned: 0, look: new THREE.Vector2(), step: 0, done: false }; seat: { x: number; z: number; a: number; /** floor, and centre of the circles, where they are not those of the courtyard */ y?: number; c?: [number, number]; deck?: Deck | null } | null = null; private dist = 4.4;
   /** the round pad on the screen: x to the right, y forward, both -1 to 1 */
   stick = { x: 0, y: 0 }; /** the buttons for up and down while flying, -1 to 1 */ lift = 0; /** the view follows the phone: nothing else may turn it */ steady = false; /** two fingers have changed the lens while walking */ pinched = false; onPinch: (k: number) => void = () => { };
   get walk() { return this.mode !== 'orbit'; }
@@ -74,7 +74,7 @@ export class Controls {
   /** drop roll and re-aim the orbit pivot at what the camera looks at */
   settle() { if (this.mode !== 'orbit') return; const d = clamp(this.cam.position.distanceTo(this.orbit.target), 4, 160), v = this.cam.getWorldDirection(new THREE.Vector3()); this.orbit.target.copy(this.cam.position).addScaledVector(v, d); }
   setMode(m: Mode) {
-    const was = this.mode, c = this.cam; this.mode = m; this.orbit.enabled = m === 'orbit'; this.going = null; if (m !== 'walk') this.deck = null; if (this.crowd) this.crowd.self.on = false; if (m === 'orbit') { if (was !== 'orbit') this.settle(); return; } if (c.view) c.clearViewOffset();
+    const was = this.mode, c = this.cam; this.mode = m; this.orbit.enabled = m === 'orbit'; this.going = null; if (m !== 'walk') this.deck = null; else if (was === 'pray' && this.seat?.deck) this.deck = this.seat.deck; if (this.crowd) this.crowd.self.on = false; if (m === 'orbit') { if (was !== 'orbit') this.settle(); return; } if (c.view) c.clearViewOffset();
     const v = c.getWorldDirection(new THREE.Vector3()); this.yaw = Math.atan2(-v.x, -v.z); this.pitch = Math.asin(clamp(v.y, -.9, .9)); this.vel.set(0, 0, 0);
     if (m === 'walk' && this.hall) { if (Math.abs(this.pitch) > .6) this.pitch = 0; this.clampNow(c.position); c.position.y = EYE; c.fov = 58; } else if (m === 'walk' && this.deck) { if (Math.abs(this.pitch) > .6) this.pitch = 0; c.position.y = this.deck.y + EYE; c.fov = 58; } else if (m === 'walk') { if (!walkable(c.position.x, c.position.z)) { c.position.set(22, EYE, -26); this.yaw = Math.atan2(22, -26); this.pitch = .1; } if (Math.abs(this.pitch) > .6) this.pitch = .06; collide(c.position, .3); c.position.y = COL.ground(c.position.x, c.position.z) + EYE; if (was === 'orbit') c.fov = 58; }
     if (m === 'sai') { const t = this.taw; t.v = 0; t.done = false; t.look.set(this.sai.s < 1 ? 1.25 : 0, 0); c.fov = 62; }
@@ -111,7 +111,7 @@ export class Controls {
     }
     if (this.mode === 'pray' && this.solo) { const S = this.solo; S.t = Math.min(S.len - .01, S.t + dt); const k = this.soloNow, r = this.seat!; let fr = CLIP.stand[0]; if (k) { const e = clamp((S.t - k.t) / k.d, 0, 1); fr = k.a + (k.b - k.a) * e * e * (3 - 2 * e); } const h = headAt(fr), face = Math.atan2(r.x, r.z), fz = Math.min(h.z, .62), low = clamp((h.pitch - 20) / 60, 0, 1); c.position.set(r.x - Math.sin(face) * fz, clamp(h.y, .24, 1.7), r.z - Math.cos(face) * fz); c.rotation.set(clamp(-h.pitch * Math.PI / 180 * .80 + T.look.y, -1.45, 1.2), face - h.yaw * Math.PI / 180 * .8 + T.look.x, 0, 'YXZ'); void low; return; }
     if (this.mode === 'pray' && this.crowd) {
-      if (!this.seat) this.seat = this.crowd.seatFor(); const q = this.seat, C = this.crowd, fr = C.phase === 'pray' ? C.frameOf(C.clock - .5) : CLIP.stand[0], h = headAt(fr), face = Math.atan2(q.x, q.z), y = clamp(h.y, .24, 1.7), fz = Math.min(h.z, .62); c.position.set(q.x - Math.sin(face) * fz, y, q.z - Math.cos(face) * fz); const low = 1 - clamp((h.pitch - 20) / 60, 0, 1); c.rotation.set(clamp(-h.pitch * Math.PI / 180 * .80 + T.look.y, -1.45, 1.2) * (low < 1 ? 1 : 1), face - h.yaw * Math.PI / 180 * .8 + T.look.x, 0, 'YXZ');
+      if (!this.seat) this.seat = this.crowd.seatFor(); const q = this.seat, C = this.crowd, fy = q.y ?? 0, fr = C.phase === 'pray' ? C.frameOf(C.clock - .5) : CLIP.stand[0], h = headAt(fr), face = Math.atan2(q.x - (q.c?.[0] ?? 0), q.z - (q.c?.[1] ?? 0)), y = fy + clamp(h.y, .24, 1.7), fz = Math.min(h.z, .62); c.position.set(q.x - Math.sin(face) * fz, y, q.z - Math.cos(face) * fz); const low = 1 - clamp((h.pitch - 20) / 60, 0, 1); c.rotation.set(clamp(-h.pitch * Math.PI / 180 * .80 + T.look.y, -1.45, 1.2) * (low < 1 ? 1 : 1), face - h.yaw * Math.PI / 180 * .8 + T.look.x, 0, 'YXZ');
     }
   }
   onEnd: (n: number) => void = () => { };

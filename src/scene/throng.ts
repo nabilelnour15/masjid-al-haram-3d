@@ -12,6 +12,8 @@ const TAU = Math.PI * 2, R0 = 53, deg = Math.PI / 180, wrap = (a: number) => ((a
 const WAYS: { a: number; w: number; lane: boolean }[] = [[155.7, 3.4, 1], [190, 3, 1], [-20.4, 3.6, 1], [52.4, 3.6, 1], [292.5, 3.6, 1], [123, 6.3, 0], [213, 6.3, 0], [78.7, 6.3, 0], [258, 6.3, 0]].map(([a, w, l]) => ({ a: a * deg, w, lane: !!l }));
 const COURT: P2[] = [...RIWAQ_LINE, ...[6, 5, 4].map(i => [MARBLE_RING[i][0] * .95, MARBLE_RING[i][1] * .95] as P2)];
 const inWay = (x: number, z: number, m = 0) => { const r = Math.hypot(x, z), a = Math.atan2(-z, x); return WAYS.some(w => { const d = wrap(a - w.a); return Math.abs(d) < 1 && Math.abs(r * Math.sin(d)) < w.w + m; }); };
+/** a lane through the rows, kept open during the prayer as well */
+export const onLane = (x: number, z: number) => { const a = Math.atan2(-z, x), r = Math.hypot(x, z); return r > R0 && WAYS.some(w => { const d = wrap(a - w.a); return w.lane && Math.abs(d) < 1 && Math.abs(r * Math.sin(d)) < 1.3; }); };
 /** true where a barrier stands: nobody prays on that spot */
 export const onFence = (x: number, z: number) => { const r = Math.hypot(x, z); if (r < R0 - .7) return false; if (r < R0 + .7) return true; const a = Math.atan2(-z, x); return WAYS.some(w => { const d = wrap(a - w.a); return Math.abs(d) < 1 && Math.abs(Math.abs(r * Math.sin(d)) - w.w) < .7; }); };
 function panel(hi: boolean): Part[] { // white plastic barrier, 2.1 m long, 1 m high, with upright slots

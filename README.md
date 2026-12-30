@@ -33,6 +33,7 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 - The Kaaba with its cloth, belt, curtain, door, Black Stone, Mizab, Hijr Ismail and Maqam Ibrahim
 - The courtyard (mataf), its marble and sandstone arcades, the first floor and the roof
 - The minarets, the gates, the Abraj Al Bait clock tower and the town around
+- The first floor with its way of tawaf, the bridges, and the upper level between Safa and Marwa
 - The whole ground floor inside: King Fahd expansion, the halls around the courtyard with the Kaaba in view, the northern expansion, and the gallery between Safa and Marwa
 - Every numbered gate, with its sign, to walk in and out
 - Seven fixed views, a guided flight, free flight, and a search for places by name
@@ -42,13 +43,15 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 
 - Walk the tawaf, seven rounds, among other pilgrims
 - Walk the saʿi, seven trips between Safa and Marwa
-- Join the prayer rows and follow the postures
+- Join the prayer rows and follow the postures, in the courtyard, the halls, on the first floor, on the roof or in the squares
 - Tap a spot to walk there
 
 **Learn**
 
 - An ʿumrah guide in eight steps, with the words said at each step, separate points for men and women, checklists, counters and short answers for when something goes wrong
 - A source link for the rulings in the guide
+- A **voice guide** in Arabic and English: it reads each step and its duʿāʾs, and speaks at each place during tawaf and saʿi. It stays silent until you switch it on
+- **Walk in and see it**: the first sight of the Kaaba, with the duʿāʾs reported for that moment and an honest note on how strong the reports are
 
 **Set the scene**
 
@@ -123,11 +126,14 @@ src/
   world.ts            builds the scene
   config.ts, plan.ts  dimensions and plan of the Kaaba
   northplan.ts        plan of the northern expansion
+  innerplan.ts        plan of the halls on the ground floor
+  upperplan.ts        plan of the first floor
   controls.ts         orbit, walk, fly, tawaf and saʿi movement
   goto.ts, links.ts   tap to walk; doors and stairs between places
   ui.ts, ui.css       menus and panels
   i18n.ts             Arabic and English
   guide.ts            the ʿumrah guide
+  voice.ts, speech.ts the voice guide and the lines it speaks
   labels.ts           place names
   heroes.ts           the seven fixed views
   astro.ts, sky.ts    sun, moon, prayer times and sky
@@ -140,6 +146,7 @@ src/
   data/               text of the guide and the Arabic phrases
   scene/              one file for each part of the mosque, the city and the people
 public/
+  audio/              recorded lines of the voice guide
   tex/                compressed textures (KTX2)
   bake/               shading and lighting calculated in advance
   basis/              texture decoder
@@ -184,6 +191,8 @@ Known gaps:
 - Parts of the belt on the south-west and north-west walls are plain gold, because no clear photograph was found.
 - The plan of the King Fahd expansion and of the halls around the courtyard is measured on the public guide map. Heights, ceilings, lamps and service rooms are estimated.
 - The main gates are all built in the manner of the King Abdullah Gate. In reality the older ones differ in detail. The doorways of the smaller gates have an estimated form; their numbers and places follow the guide map.
+- The plan of the first floor is measured on the same map; its ceilings, lamps, carpets and screens are estimated.
+- The voice of the guide is a **computer voice** (Google Gemini TTS), not a reciter. It does not recite the Quran; it only names the verses. Its pronunciation of the duʿāʾs has not been checked by a person yet, so learn the words from the text or from a teacher. Some English lines are read by the voice of your own device.
 - Of the northern expansion only the ground floor can be walked on. Its plan is measured on the public guide map; the heights of the galleries, the inner doors and the number of lamps are estimated. The bands and roundels that carry sacred text in reality are left plain.
 - The order of windows and doors along the outer walls is estimated.
 - Barriers, lanes, carpets and women's prayer places change often in reality.
@@ -195,7 +204,7 @@ A computer with a dedicated graphics card is recommended. Measured in Microsoft 
 
 | Graphics | Courtyard views |
 |---|---|
-| NVIDIA GeForce MX350 | about 55 to 60 frames a second |
+| NVIDIA GeForce MX350 | about 52 to 60 frames a second |
 | Intel Iris Xe, full resolution | about 14 to 21 frames a second |
 
 On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). Loading takes longer on the first visit. Performance on phones has not been measured, and the view that follows the phone has been tested with simulated sensor readings only.
@@ -214,7 +223,7 @@ The full list, with the author, date, licence and use of each file, is in [refer
 
 - [OpenStreetMap](https://www.openstreetmap.org/copyright): outlines, courtyard, minarets, gates and buildings (ODbL 1.0)
 - Terrain Tiles on AWS (Mapzen, terrarium format): the hills
-- [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain): plan of the ground floor and gate numbers, read for measurements only, not copied
+- [Interactive guide map of the Haram](https://hajjmaps.seerab.com/hajjmapsapp/indexharamuamrah.html) (© ReasahAlharmain): plans of the ground floor and first floor, and gate numbers, read for measurements only, not copied
 
 ### Dimensions and facts
 
@@ -239,6 +248,8 @@ The full list, with the author, date, licence and use of each file, is in [refer
 - [Dorar al-Saniyyah: fiqh encyclopedia](https://dorar.net/feqhia/2988)
 - [IslamQA](https://islamqa.info/ar/answers/276924)
 - Hadith on [sunnah.com](https://sunnah.com/muslim:1218a)
+- First sight of the Kaaba (Arabic): [report from ʿUmar](https://dorar.net/h/LZIU5sBL), [report through Makhul](https://dorar.net/h/oHP7aIfi), [Ibn Baz: nothing is proven](https://dorar.net/h/rtYyLLpt), [IslamQA on these reports](https://islamqa.info/ar/answers/109252)
+- Zamzam (Arabic): [Islamweb](https://www.islamweb.net/ar/fatwa/101955), [IslamQA](https://islamqa.info/ar/answers/150368). Leaving the mosque: [Sahih Muslim 713](https://dorar.net/h/GKFx5lgu)
 - [Quran.com](https://quran.com) for the verses named in the guide
 - [Saudi Ministry of Health: health rules for ʿumrah 1447H](https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf)
 - [Nusuk: ʿumrah permit](https://www.nusuk.sa/en/service/umrah-permit/)
@@ -252,6 +263,7 @@ Official rules change. Check the current requirements before you travel.
 | [ambientCG](https://ambientcg.com) Marble012, Marble016, Rock030 | Marble and rock surfaces | CC0 |
 | [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) | Menus, Arabic and Latin | SIL OFL 1.1 |
 | [Amiri](https://fonts.google.com/specimen/Amiri) | Arabic phrases | SIL OFL 1.1 |
+| [Google AI Studio](https://aistudio.google.com), Gemini 3.8 Flash TTS, voice "Elio" | Recorded lines of the voice guide | Google's terms |
 | [three.js](https://threejs.org) | 3D rendering | MIT |
 | [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | Fast ray casting | MIT |
 | [Basis Universal](https://github.com/BinomialLLC/basis_universal) | Texture decoding | Apache 2.0 |

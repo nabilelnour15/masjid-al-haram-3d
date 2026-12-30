@@ -36,11 +36,12 @@ export class Lens {
   /** High quality: soft shade where things meet, and what stands on the polished floor mirrored in it. Both are worked out from the finished picture and its depth at half size. */
   hq = false; mirror = true; wet = 0; private fx: THREE.WebGLRenderTarget | null = null;
   private mAo = M(LIN + `uniform sampler2D d;uniform vec4 uP;uniform vec2 p;uniform float uA;
- vec3 at(vec2 u){float z=lin(texture2D(d,u).r);vec2 n=u*2.-1.;return vec3((n+uP.zw)*uP.xy*z,-z);}
- void main(){vec3 P=at(vU);float z=-P.z;if(z>110.){gl_FragColor=vec4(1.,z,0.,1.);return;}
- vec3 l=P-at(vU-vec2(p.x,0.)),r=at(vU+vec2(p.x,0.))-P,b=P-at(vU-vec2(0.,p.y)),t=at(vU+vec2(0.,p.y))-P;vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
+ // always from the middle of a pixel: between two pixels the depth of either may come back, which draws lines
+ vec3 at(vec2 u){u=(floor(u/p)+.5)*p;float z=lin(texture2D(d,u).r);vec2 n=u*2.-1.;return vec3((n+uP.zw)*uP.xy*z,-z);}
+ void main(){vec2 c=(floor(vU/p-.25)+.5)*p;vec3 P=at(c);float z=-P.z;if(z>110.){gl_FragColor=vec4(1.,z,0.,1.);return;}
+ vec3 l=P-at(c-vec2(p.x,0.)),r=at(c+vec2(p.x,0.))-P,b=P-at(c-vec2(0.,p.y)),t=at(c+vec2(0.,p.y))-P;vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
  float R=.55+.016*z,s=min(.5*R/(uP.y*z),.11),j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),o=0.;
- for(int i=0;i<10;i++){float a=(float(i)+j)*2.3999632,q=(float(i)+.35+.5*j)/10.;vec3 v=at(vU+vec2(cos(a)*uA,sin(a))*q*s)-P;float e=dot(v,v);o+=max(0.,dot(v,n)/sqrt(e+1e-5)-.10-.0012*z)*max(0.,1.-e/(R*R*1.6));}
+ for(int i=0;i<10;i++){float a=(float(i)+j)*2.3999632,q=(float(i)+.35+.5*j)/10.;vec3 v=at(clamp(c+vec2(cos(a)*uA,sin(a))*q*s,p,1.-p))-P;float e=dot(v,v);o+=max(0.,dot(v,n)/sqrt(e+1e-5)-.10-.0012*z)*max(0.,1.-e/(R*R*1.6));}
  gl_FragColor=vec4(mix(clamp(1.-o*.21,.18,1.),1.,smoothstep(60.,110.,z)),z,0.,1.);}`, { d: null, uP: new THREE.Vector4(), p: new THREE.Vector2(), uA: 1, uNF: new THREE.Vector2() });
   private mSsr = M(LIN + `uniform sampler2D t,d;uniform vec4 uP;uniform mat4 uCW,uVP;uniform float uWet;
  void main(){gl_FragColor=vec4(0.);float z=lin(texture2D(d,vU).r);if(z>130.)return;vec2 n=vU*2.-1.;vec3 W=(uCW*vec4(vec3((n+uP.zw)*uP.xy*z,-z),1.)).xyz,C=uCW[3].xyz;if(abs(W.y)>.035+z*.0006||C.y<.05)return;
