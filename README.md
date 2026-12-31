@@ -147,7 +147,8 @@ src/
   scene/              one file for each part of the mosque, the city and the people
 public/
   audio/              recorded lines of the voice guide
-  tex/                compressed textures (KTX2)
+  tex/                compressed textures (KTX2), small first versions in tex/lo
+  load/               drawing for the loading page, made from the model
   bake/               shading and lighting calculated in advance
   basis/              texture decoder
   data/               building outlines from OpenStreetMap
@@ -207,7 +208,7 @@ A computer with a dedicated graphics card is recommended. Measured in Microsoft 
 | NVIDIA GeForce MX350 | about 52 to 60 frames a second |
 | Intel Iris Xe, full resolution | about 14 to 21 frames a second |
 
-On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). Loading takes longer on the first visit. Performance on phones has not been measured, and the view that follows the phone has been tested with simulated sensor readings only.
+On slower computers leave **Automatic sharpness** on (`0`), turn **High quality** off (`Z`), and switch people off (`H`). The page opens after about 10 MB have arrived; the finest textures follow in the background. Performance on phones has not been measured, and the view that follows the phone has been tested with simulated sensor readings only.
 
 ## References and resources
 

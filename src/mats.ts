@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GI, GI_PARS } from './gi';
+import LO from './data/texlo.json';
+import FIRST from './data/texfirst.json';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 /** shared uniforms: night glow of lit interiors, day bounce */
 export const U = { glow: { value: new THREE.Color(0, 0, 0) }, time: { value: 0 }, night: { value: 0 } };
@@ -10,22 +12,41 @@ export function initTex(r: THREE.WebGLRenderer) {
   maxAniso = Math.min(8, r.capabilities.getMaxAnisotropy());
 }
 export const texBytes = () => { let b = 0; for (const t of cache.values()) for (const m of (t as THREE.CompressedTexture).mipmaps ?? []) b += (m as { data?: ArrayBufferView }).data?.byteLength ?? 0; return b; };
+let settled = 0; /** share of the textures that have arrived, 0 to 1 */ export const texShare = () => jobs.length ? settled / jobs.length : 0;
 export const texReady = () => Promise.all(jobs);
-/** four textures at a time: fast, and the PC never holds many decoded images at once */
+/** eight textures at a time: fast, and the PC never holds many decoded images at once */
 const blanks = new Map<string, THREE.Texture>(), blank = (k: string, rep: THREE.Vector2) => { const c = k + rep.x + ',' + rep.y; let t = blanks.get(c); if (!t) { t = new THREE.DataTexture(new Uint8Array(k === 'normalMap' ? [128, 128, 255, 255] : [255, 255, 255, 255]), 1, 1); if (k === 'map' || k === 'emissiveMap') t.colorSpace = THREE.SRGBColorSpace; t.repeat.copy(rep); t.needsUpdate = true; blanks.set(c, t); } return t; };
-const LANES = 4; let busy = 0; const waiting: (() => void)[] = [], loads = new Map<string, Promise<THREE.Texture>>();
-const load = (n: string) => { let p = loads.get(n); if (!p) { p = (async () => { if (busy >= LANES) await new Promise<void>(r => waiting.push(r)); busy++; try { const t = await ktx.loadAsync(`${import.meta.env.BASE_URL}tex/${n}.ktx2`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; if (n.endsWith('_col')) t.colorSpace = THREE.SRGBColorSpace; cache.set(n, t); return t; } finally { busy--; waiting.shift()?.(); } })(); loads.set(n, p); } return p; };
+const LANES = 8; let busy = 0; const waiting: (() => void)[] = [], loads = new Map<string, Promise<THREE.Texture>>();
+/** the largest textures come twice: first a smaller size of the same picture (tools/texlo.mjs), so that the page opens soon, then the full one takes its place */
+const small = new Set<string>(LO), later: string[] = []; let filling = false;
+const read = async (f: string, n: string) => { const t = await ktx.loadAsync(`${import.meta.env.BASE_URL}tex/${f}.ktx2`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; if (n.endsWith('_col')) t.colorSpace = THREE.SRGBColorSpace; return t; };
+const load = (n: string) => { let p = loads.get(n); if (!p) { p = (async () => { if (busy >= LANES) await new Promise<void>(r => waiting.push(r)); busy++; try { const t = await read(small.has(n) ? 'lo/' + n : n, n); cache.set(n, t); if (small.has(n)) { later.push(n); if (filling) void fillTex(); } return t; } finally { busy--; waiting.shift()?.(); } })(); loads.set(n, p); } return p; };
+/** the full textures, one after the other, after the page has opened. The picture is changed inside the texture that the materials already use, so no shader has to be built again */
+let at = false; export const texFull = () => later.length === 0 && !at;
+export async function fillTex() {
+  filling = true; if (at) return; at = true; const rank = (n: string) => /^(sitara|door)_/.test(n) ? 0 : /^(strip|granite|weave)/.test(n) ? 1 : 2; let bad = 0;
+  while (later.length) {
+    let i = 0; later.forEach((n, k) => { if (rank(n) < rank(later[i])) i = k; }); const n = later.splice(i, 1)[0];
+    try { const t = await read(n, n), old = cache.get(n); await new Promise(r => { requestAnimationFrame(r); setTimeout(r, 200); }); /* a page in the background draws no frames */ for (const q of used.get(n) ?? []) { q.dispose(); q.source = t.source; q.mipmaps = t.mipmaps; q.needsUpdate = true; } cache.set(n, t); old?.dispose(); }
+    catch (e) { if (++bad < 4) { later.push(n); await new Promise(r => setTimeout(r, 3000 * bad)); } else { console.warn('texture', n, e); break; } } // a line that breaks off: the smaller picture stays
+  }
+  at = false;
+}
+/** the textures of the materials, by name */
+const used = new Map<string, THREE.CompressedTexture[]>();
+/** fetches the textures of the first picture while the scene is still being built (list: src/data/texfirst.json, it only saves time and need not be complete) */
+export const early = () => { for (const n of FIRST) load(n).catch(() => { }); };
 /** grain of the grey outer marble and veins of the white one, shared by several materials */
 export const GRAIN = { value: new THREE.DataTexture(new Uint8Array([150, 152, 156, 255]), 1, 1) as THREE.Texture }, VEIN = { value: new THREE.DataTexture(new Uint8Array([240, 238, 234, 255]), 1, 1) as THREE.Texture };
-export const loadStone = () => { GRAIN.value.needsUpdate = VEIN.value.needsUpdate = true; for (const [n, u] of [['grainstone_col', GRAIN], ['whitevein_col', VEIN]] as [string, { value: THREE.Texture }][]) jobs.push(load(n).then(t => { u.value = t; }).catch(e => console.warn('texture', n, e))); };
+export const loadStone = () => { GRAIN.value.needsUpdate = VEIN.value.needsUpdate = true; for (const [n, u] of [['grainstone_col', GRAIN], ['whitevein_col', VEIN]] as [string, { value: THREE.Texture }][]) jobs.push(load(n).then(t => { u.value = t; }).catch(e => console.warn('texture', n, e)).then(() => { settled++; })); };
 const slots: { m: THREE.Material; k: string; n: string; rep: THREE.Vector2; srgb: boolean }[] = [];
 function want(m: THREE.MeshStandardMaterial, k: string, n: string, rep: THREE.Vector2) {
   (m as unknown as Record<string, unknown>)[k] = blank(k, rep); // a stand-in, so that the shaders compile while the textures are still on their way
-  const j = load(n).then(t => {
-    const q = t.clone(); q.repeat.set(rep.x, -rep.y); q.offset.set(0, 1); q.needsUpdate = true; // KTX2 rows run top-down: v is turned so that images (and all lettering) stand upright
+  const j = load(n).then(t0 => { const t = cache.get(n) ?? t0; // the full one, if it is already there
+    const q = t.clone(); q.repeat.set(rep.x, -rep.y); q.offset.set(0, 1); q.needsUpdate = true; if (small.has(n)) (used.get(n) ?? used.set(n, []).get(n)!).push(q as THREE.CompressedTexture); // KTX2 rows run top-down: v is turned so that images (and all lettering) stand upright
     (m as unknown as Record<string, unknown>)[k] = q; m.needsUpdate = true;
   }).catch(e => console.warn('texture', n, e));
-  jobs.push(j); slots.push({ m, k, n, rep, srgb: true });
+  jobs.push(j); void j.then(() => settled++); slots.push({ m, k, n, rep, srgb: true });
 }
 /** vertex AO + warm interior glow at night. AO multiplies only indirect light. */
 export function hook(m: THREE.MeshStandardMaterial, extra?: (s: THREE.WebGLProgramParametersWithUniforms) => void, key = '') {
