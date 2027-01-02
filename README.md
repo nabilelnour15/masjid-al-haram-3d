@@ -1,12 +1,12 @@
 # Masjid al-Haram 3D · المسجد الحرام
 
-A three-dimensional model of al-Masjid al-Haram in Makkah that runs in a web browser, with a guide to the ʿumrah in Arabic and English. Built with TypeScript and three.js. No account, plugin or server is needed.
+A three-dimensional model of al-Masjid al-Haram in Makkah that runs in a web browser, with a guide to the ʿumrah and the Hajj in Arabic and English. Built with TypeScript and three.js. No account, plugin or server is needed.
 
 **Open it:** https://nabilelnour15.github.io/masjid-al-haram-3d/
 
 The online version is rebuilt from the `main` branch of this repository, so it can lag behind work that has not been pushed yet.
 
-> **Please read first.** This is an independent project, not an official one. The Quranic and other inscriptions have not yet been checked by a qualified reader, and the ʿumrah guide has not been reviewed by a scholar. Do not rely on it for a religious ruling.
+> **Please read first.** This is an independent project, not an official one. The Quranic and other inscriptions have not yet been checked by a qualified reader, and the guides to the ʿumrah and the Hajj have not been reviewed by a scholar. Do not rely on it for a religious ruling.
 
 ## Contents
 
@@ -49,7 +49,8 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 **Learn**
 
 - An ʿumrah guide in eight steps, with the words said at each step, separate points for men and women, checklists, counters and short answers for when something goes wrong
-- A source link for the rulings in the guide
+- A Hajj guide in nine steps, from the arrival to the farewell tawaf: for tamattuʿ, qiran or ifrad, with the dates of the next Hajj, a map of the holy places drawn to scale, photographs, a pebble counter for each day and answers for when something goes wrong
+- A source link for the rulings in both guides
 - A **voice guide** in Arabic and English: it reads each step and its duʿāʾs, and speaks at each place during tawaf and saʿi. It stays silent until you switch it on
 - **Walk in and see it**: the first sight of the Kaaba, with the duʿāʾs reported for that moment and an honest note on how strong the reports are
 
@@ -85,7 +86,7 @@ Drag to look around; scroll or pinch to move closer. All actions are also in the
 | `B` | Tawaf | `N` | Day or night |
 | `I` | Saʿi | `K` | Raised Kiswah (as in the Hajj season) |
 | `J` | Pray in the rows | `C` | Compare with the photograph |
-| `M` | ʿUmrah guide | `G` | Camera panel |
+| `M` | ʿUmrah and Hajj guide | `G` | Camera panel |
 | `T` | Guided flight | `O` | Take a photograph |
 | `1`–`7` | Fixed views | `V` | Finest detail (strong computers) |
 | `Z` | High quality (soft shadows, reflections) | `0` | Automatic sharpness |
@@ -132,7 +133,7 @@ src/
   goto.ts, links.ts   tap to walk; doors and stairs between places
   ui.ts, ui.css       menus and panels
   i18n.ts             Arabic and English
-  guide.ts            the ʿumrah guide
+  guide.ts            the guide to the ʿumrah and the Hajj
   voice.ts, speech.ts the voice guide and the lines it speaks
   labels.ts           place names
   heroes.ts           the seven fixed views
@@ -254,6 +255,15 @@ The full list, with the author, date, licence and use of each file, is in [refer
 - [Quran.com](https://quran.com) for the verses named in the guide
 - [Saudi Ministry of Health: health rules for ʿumrah 1447H](https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf)
 - [Nusuk: ʿumrah permit](https://www.nusuk.sa/en/service/umrah-permit/)
+
+### The Hajj guide
+
+- [Ibn Baz: the three kinds of Hajj, with the Arabic wording](https://binbaz.org.sa/fatwas/16511/%D8%B5%D9%81%D8%A9-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9)
+- [Dorar al-Saniyyah: fiqh encyclopedia, the Hajj](https://dorar.net/feqhia/3017)
+- Dar al-Ifta, Egypt: [the three kinds](https://www.dar-alifta.org/ar/Fatwa/Details/23973), [the pillars](https://www.dar-alifta.org/ar/haj/details/1191), [Muzdalifah](https://www.dar-alifta.org/ar/fatwa/details/12544/)
+- [Saudi Ministry of Health: health rules for the Hajj 1447H](https://www.moh.gov.sa/HealthAwareness/Pilgrims-Health/Documents/Hajj-Health-Requirements-English-language.pdf)
+- [Nusuk Hajj](https://hajj.nusuk.sa)
+- Map: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Photographs: `public/credits.html`
 
 Official rules change. Check the current requirements before you travel.
 

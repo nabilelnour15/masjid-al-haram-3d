@@ -1,5 +1,5 @@
 {
- "source": "https://binbaz.org.sa/articles/196",
+ "source": "https://binbaz.org.sa/articles/196/%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9",
  "text": {
   "intention": "لبيك عمرة",
   "condition": "فإن حبسني حابس فمحلي حيث حبستني",
@@ -12,13 +12,17 @@
   "see": "اللهمَّ أنت السلامُ ومنكَ السلامُ فحيِّنا ربَّنا بالسلامِ",
   "house": "اللهمَّ زِدْ هذا البيتَ تشريفًا وتعظيمًا ومهابةً وزِدْ من حجَّهُ أو اعتمرَهُ تكريمًا وتشريفًا وتعظيمًا وبِرًّا",
   "zamzam": "اللهم إني أسألك علما نافعا، ورزقا واسعا، وشفاء من كل داء",
-  "leave": "اللَّهمَّ إنِّي أسألُك مِن فضلِك"
+  "leave": "اللَّهمَّ إنِّي أسألُك مِن فضلِك",
+  "hajj": "لبيك حجًا",
+  "qiran": "اللهم لبيك عمرة وحجًا"
  },
  "more": {
   "green": "https://dorar.net/feqhia/3010",
   "see": "https://dorar.net/h/LZIU5sBL",
   "house": "https://dorar.net/h/oHP7aIfi",
   "zamzam": "https://www.islamweb.net/ar/fatwa/101955",
-  "leave": "https://dorar.net/h/GKFx5lgu"
+  "leave": "https://dorar.net/h/GKFx5lgu",
+  "hajj": "https://binbaz.org.sa/fatwas/16511/%D8%B5%D9%81%D8%A9-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9",
+  "qiran": "https://binbaz.org.sa/fatwas/16511/%D8%B5%D9%81%D8%A9-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9"
  }
 }

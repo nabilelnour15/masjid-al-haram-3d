@@ -401,7 +401,7 @@ Surfaces: ambientCG Marble012, Marble016 and Rock030, CC0.
 ### Texts and facts of the guide
 | Subject | Source |
 |---|---|
-| Order of the rites and the Arabic wording | [Ibn Baz, article 196](https://binbaz.org.sa/articles/196) |
+| Order of the rites and the Arabic wording | [Ibn Baz, article 196](https://binbaz.org.sa/articles/196/%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D9%83-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9) |
 | Where the schools differ | [Dar al-Ifta, article 103](https://www.dar-alifta.org/en/article/details/103/the-umrah-rulings-and-rites) |
 | What ihram forbids | [Dar al-Ifta 23945](https://www.dar-alifta.org/ar/Fatwa/Details/23945), [Dorar 2950](https://dorar.net/feqhia/2950) |
 | Whole distance of the saʿi | [Dorar 3006](https://dorar.net/feqhia/3006) |
@@ -549,3 +549,31 @@ Gate numbers where sources disagree: Al-Fath 30 and Umrah 40 on the guide map, 4
 | Duʿāʾ at Zamzam, reported from Ibn ʿAbbas | [Islamweb](https://www.islamweb.net/ar/fatwa/101955), [IslamQA 150368](https://islamqa.info/ar/answers/150368) (Arabic) | |
 | Duʿāʾ on leaving the mosque | [Sahih Muslim 713, Dorar](https://dorar.net/h/GKFx5lgu) (Arabic) | |
 | Voice of the guide, 163 lines | [Google AI Studio](https://aistudio.google.com/generate-speech), Gemini 3.8 Flash TTS, voice "Elio", made 2026-12-30 | Computer voice. Made with the free access of the owner's account |
+
+### The Hajj guide (pages opened on 1 and 2 January 2027)
+Every page is linked at its step in the app. All addresses stand in `src/data/hajj.ts`.
+
+| Subject | Source |
+|---|---|
+| Order of the days, the kinds of Hajj, the wording of the intention | Ibn Baz: articles/180, fatwas 16511, 16368, 16100, 16391, 20012 |
+| Rulings and the views of the schools | Dorar feqhia 3012, 3017, 3019, 3021, 3028, 3030, 3032, 3039, 3041, 3043, 3045, 3057, 3059, 3063, 3065, 3067, 3069, 3072, 3076, 3078, 3080, 3083, 3085, 3090, 3092, 3106 |
+| Pillars, best kind, Muzdalifah for the Hanafi and Maliki schools, a period before the tawaf al-ifadah | Dar al-Ifta haj/1191, 23973, 12544, 18822, 20727 |
+| One saʿi in qiran | IslamQA 40223 |
+| Hadith | Bukhari 1543, 1736, 1751, 1755; Muslim 1218a; Tirmidhi 3585, graded weak in the Darussalam edition and only linked |
+| Health rules | Saudi Ministry of Health, Hajj 1447H (2026). The rules for 1448H have to be looked up when they come out |
+| Places and metro line | OpenStreetMap, straight distances from the Kaaba |
+
+Not confirmed, so the guide says "ask a scholar": how many tawafs and saʿis the Hanafi school asks for in qiran; the latest time of the tawaf al-ifadah for the Hanafi and Maliki schools.
+
+| Photograph in `public/hajj` | File | Author | Licence |
+|---|---|---|---|
+| `tents.jpg` | [Haji pilgrimage mina tent city.jpg](https://commons.wikimedia.org/wiki/File:Haji_pilgrimage_mina_tent_city.jpg) | Seeley International | CC BY-SA 4.0 |
+| `mina.jpg` | [Mina saudi arabia.jpg](https://commons.wikimedia.org/wiki/File:Mina_saudi_arabia.jpg) | saudipics | CC BY-SA 4.0 |
+| `arafat.jpg` | [Mount Arafat3.jpg](https://commons.wikimedia.org/wiki/File:Mount_Arafat3.jpg) | saudipics | CC BY-SA 4.0 |
+| `namirah.jpg` | [Masjid al-Namira.jpg](https://commons.wikimedia.org/wiki/File:Masjid_al-Namira.jpg) | Ilhamnobi | CC BY-SA 4.0 |
+| `muzdalifah.jpg` | [MuzdalifahPanorama.jpg](https://commons.wikimedia.org/wiki/File:MuzdalifahPanorama.jpg) | Wurzelgnohm | CC0 |
+| `mashar.jpg` | [مسجد المشعر الحرام.jpg](https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D8%B4%D8%B9%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg) | Glory20 | CC BY-SA 4.0 |
+| `throw.jpg` | [Jamarat Day in Mina - Flickr - Al Jazeera English.jpg](https://commons.wikimedia.org/wiki/File:Jamarat_Day_in_Mina_-_Flickr_-_Al_Jazeera_English.jpg) | Al Jazeera English | CC BY-SA 2.0 |
+| `sign.jpg` | [Big Jamarah Board guiding.JPG](https://commons.wikimedia.org/wiki/File:Big_Jamarah_Board_guiding.JPG) | Aiman titi | CC BY-SA 3.0 |
+| `bridge.jpg` | [Jamaraat Bridge 2.jpg](https://commons.wikimedia.org/wiki/File:Jamaraat_Bridge_2.jpg) | saudipics | CC BY-SA 4.0 |
+| `wall.jpg` | [AL Jamarat 24.JPG](https://commons.wikimedia.org/wiki/File:AL_Jamarat_24.JPG) | Aiman titi | CC BY-SA 3.0 |

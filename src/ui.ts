@@ -23,7 +23,7 @@ const range = (box: HTMLElement, name: string, min: number, max: number, step: n
 
 // ---- the frame of the interface: tabs, one panel at a time, short messages
 export type Tab = 'places' | 'explore' | 'guide' | 'time' | 'cam' | 'settings';
-export const TABS: [Tab, string, Two, Two][] = [['places', 'places', ['Places', 'الأماكن'], ['Places', 'الأماكن']], ['explore', 'explore', ['Explore', 'التجوّل'], ['Explore', 'التجوّل']], ['guide', 'umrah', ['ʿUmrah', 'العمرة'], ['ʿUmrah, step by step', 'العمرة خطوة بخطوة']], ['time', 'time', ['Time', 'الوقت'], ['Time and prayers', 'الوقت والصلوات']], ['cam', 'camera', ['Camera', 'الكاميرا'], ['Camera', 'الكاميرا']], ['settings', 'settings', ['Settings', 'الإعدادات'], ['Settings', 'الإعدادات']]];
+export const TABS: [Tab, string, Two, Two][] = [['places', 'places', ['Places', 'الأماكن'], ['Places', 'الأماكن']], ['explore', 'explore', ['Explore', 'التجوّل'], ['Explore', 'التجوّل']], ['guide', 'umrah', ['Guide', 'الدليل'], ['ʿUmrah and Hajj', 'العمرة والحج']], ['time', 'time', ['Time', 'الوقت'], ['Time and prayers', 'الوقت والصلوات']], ['cam', 'camera', ['Camera', 'الكاميرا'], ['Camera', 'الكاميرا']], ['settings', 'settings', ['Settings', 'الإعدادات'], ['Settings', 'الإعدادات']]];
 /** a narrow screen, where an open panel hides the view: it closes once something is chosen */
 export const small = () => matchMedia('(max-width:1000px)').matches;
 export class Shell {

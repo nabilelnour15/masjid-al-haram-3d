@@ -1,5 +1,5 @@
 import D from './data/dhikr.json';
-import { STEPS, T, Who, Say, Act } from './data/umrah';
+import { STEPS, T, Who, Way, Say, Act, Step } from './data/umrah';
 /** Everything the voice guide says, made from the texts of the guide, so that what is heard is what is written. Pure data: tools/voice.mjs reads the same lists to have them spoken.
  *  Verses of the Quran are only named. No made voice recites them. */
 export type L = 'en' | 'ar'; export type Clip = { id: string; l: L; t: string; dua?: boolean };
@@ -17,15 +17,15 @@ const words = (a: Act, l: L): Line[] => (a.say ?? []).flatMap((q, say) => {
   o.push({ ...clip('ar', D.text[q.k], true), say }); if (l === 'en' && q.mean) o.push({ ...clip(l, 'It means: ' + q.mean), say }); return o;
 });
 /** one step of the guide, read from the top to the bottom */
-export function stepLines(i: number, l: L, who: Who): Line[] {
-  const s = STEPS[i], fits = (w?: Who) => !w || !who || w === who, tag = (w: Who | undefined, t: string) => [...w && !who ? [clip(l, men(w, l))] : [], clip(l, t)], o: Line[] = [{ ...clip(l, l === 'ar' ? `الخطوة ${i + 1} من ${STEPS.length}. ${s.name[1]}.` : `Step ${i + 1} of ${STEPS.length}. ${s.name[0]}.`), act: -1 }];
-  s.acts.forEach((a, act) => { if (!fits(a.who)) return; for (const q of [...tag(a.who, g(a.t, l)), ...a.m && fits('m') ? tag('m', g(a.m, l)) : [], ...a.w && fits('w') ? tag('w', g(a.w, l)) : [], ...words(a, l)]) o.push({ ...q, act }); });
+export function stepLines(i: number, l: L, who: Who, steps: Step[] = STEPS, way?: Way): Line[] {
+  const s = steps[i], fits = (w?: Who) => !w || !who || w === who, tag = (w: Who | undefined, t: string) => [...w && !who ? [clip(l, men(w, l))] : [], clip(l, t)], o: Line[] = [{ ...clip(l, l === 'ar' ? `الخطوة ${i + 1} من ${steps.length}. ${s.name[1]}.` : `Step ${i + 1} of ${steps.length}. ${s.name[0]}.`), act: -1 }];
+  s.acts.forEach((a, act) => { if (!fits(a.who) || way && a.way && !a.way.includes(way)) return; for (const q of [...tag(a.who, g(a.t, l)), ...a.m && fits('m') ? tag('m', g(a.m, l)) : [], ...a.w && fits('w') ? tag('w', g(a.w, l)) : [], ...words(a, l)]) o.push({ ...q, act }); });
   const care = (s.care ?? []).filter(c => fits(c.who)); if (care.length) { o.push({ ...clip(l, l === 'ar' ? 'تنبيهات.' : 'Take care.'), act: -2 }); for (const c of care) o.push(...tag(c.who, g(c.t, l)).map(q => ({ ...q, act: -2 }))); } return o;
 }
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع'];
 const dua = (k: keyof typeof D.text) => clip('ar', D.text[k], true), of = (go: string, k: string) => STEPS.find(s => s.go === go)!.acts.find(a => a.say?.some(q => q.k === k))!;
 /** what is said on the way: at a place of the tawaf (its English name) or of the saʿi, in round n */
-export function wayLines(kind: 'tawaf' | 'sai', place: string, n: number, l: L, who: Who): Clip[] {
+export function wayLines(kind: 'tawaf' | 'sai', place: string, n: number, l: L, who: Who, hajj = false): Clip[] {
   const c = (en: string, ar: string) => clip(l, l === 'ar' ? ar : en), v = (go: string, u: string) => { const q = STEPS.find(s => s.go === go)!.acts.flatMap(a => a.say ?? []).find(q => q.u?.endsWith(u))!; return clip(l, `${g(q.when, l)}: ${verse(q, l)}.`); };
   if (kind === 'tawaf') {
     if (place === 'end') return [c('Your seven rounds are complete. Say the takbir once more. Then pray two rakʿahs behind Maqam Ibrahim.', 'أتممت الأشواط السبعة. كبّر مرة أخيرة، ثم صلِّ ركعتين خلف مقام إبراهيم.'), dua('point')];
@@ -36,6 +36,7 @@ export function wayLines(kind: 'tawaf' | 'sai', place: string, n: number, l: L, 
     if (place.startsWith('Between')) return [v('tawaf', '/2/201')];
     return [];
   }
+  if (place === 'end' && hajj) return [c('Your seven trips are complete. This was the saʿi of the Hajj. No hair is cut after it.', 'أتممت الأشواط السبعة، وهذا سعي الحج. ولا حلق بعده.')];
   if (place === 'end') return [c('Your seven trips are complete. Now the hair is shaved or shortened, and the umrah is complete.', 'أتممت الأشواط السبعة. بقي الحلق أو التقصير، وبه تتم العمرة.')];
   if (place === 'hill') { const q = of('sai', 'safa').say![0]; return [c(`Trip ${n}.`, `الشوط ${ORD[n - 1]}.`), ...n === 1 ? [v('sai', '/2/158')] : [], ...n < 3 ? [c('Face the Kaaba, raise your hands and say three times:', 'استقبل الكعبة وارفع يديك وقل ثلاث مرات:'), dua('safa'), ...n === 1 && l === 'en' ? [clip(l, 'It means: ' + q.mean)] : []] : [c('Face the Kaaba, raise your hands and pray as before.', 'استقبل الكعبة وارفع يديك وادعُ كما فعلت من قبل.')]]; }
   if (place === 'green') return [who === 'm' ? c('Green lights: hurry here if you can and if there is room.', 'بين العلمين الأخضرين أسرع إن استطعت ووجدت متّسعًا.') : who === 'w' ? c('Green lights: women walk on as before.', 'بين العلمين الأخضرين تمشي المرأة مشيًا عاديًا.') : c('Green lights: men hurry here if they can, women walk as before.', 'بين العلمين الأخضرين يسرع الرجل إن استطاع، وتمشي المرأة مشيًا عاديًا.'), ...n === 1 ? [dua('green')] : []];

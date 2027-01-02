@@ -1,15 +1,20 @@
 /** What the ʿumrah guide says, English and Arabic side by side. Explanations are own plain words after the pages named in SOURCES, all of them opened except `moh`. Phrases that are said come only from dhikr.json, which a program copied from the source pages; verses of the Quran are named and linked, never written here. */
 import type D from './dhikr.json';
 export type T = readonly [en: string, ar: string]; export type Who = '' | 'm' | 'w';
-export type Go = 'miqat' | 'gate' | 'tawaf' | 'maqam' | 'zamzam' | 'sai' | 'marwa' | 'kaaba';
+/** map: the map of the holy places. umrah: the other guide */
+export type Go = 'miqat' | 'gate' | 'tawaf' | 'maqam' | 'zamzam' | 'sai' | 'marwa' | 'kaaba' | 'map' | 'umrah';
+/** the kind of Hajj: tamattuʿ, qiran, ifrad */
+export type Way = 't' | 'q' | 'i';
 /** k: a phrase of dhikr.json. q, u: name and link of a verse. n: how often it is said */
 export type Say = { k?: keyof typeof D.text; q?: T; u?: string; when: T; tr?: string; mean?: string; n?: number };
 /** one thing to do. who: only for men or women. m, w: what men or women add to it */
-export type Act = { t: T; who?: Who; m?: T; w?: T; say?: Say[]; /** the first sight of the Kaaba, which the scene can show */ sight?: boolean };
-export type Step = { go: Go; name: T; where: T; label: T; acts: Act[]; count?: 'rounds' | 'trips'; care?: { t: T; who?: Who }[]; differ?: T[]; src: string[]; map?: boolean };
+export type Act = { t: T; who?: Who; way?: Way[]; m?: T; w?: T; say?: Say[]; /** the first sight of the Kaaba, which the scene can show */ sight?: boolean };
+export type Step = { go: Go; name: T; where: T; label: T; acts: Act[]; count?: 'rounds' | 'trips' | 'last' | 'p10' | 'p3'; care?: { t: T; who?: Who }[]; differ?: T[]; src: string[]; map?: boolean;
+  /** only in the Hajj guide. day: of Dhu al-Hijjah, to: last day of several, night: the night after it, place: on the map, alt: where the button leads for other kinds of Hajj */ day?: number; to?: number; night?: boolean; place?: string; pics?: string[]; alt?: { way: Way[]; go: Go; label: T } };
+export type Ask = { s: number; who?: Who; way?: Way[]; q: T; a: T; src: string[] }; export type Ready = { t: T; d?: T; src?: string };
 const F = 'https://binbaz.org.sa/fatwas/', DR = 'https://dorar.net/feqhia/', DA = 'https://www.dar-alifta.org/', SN = 'https://sunnah.com/';
 export const SOURCES: Record<string, { t: T; u: string }> = {
-  baz: { t: ['Ibn Baz: the acts of ʿumrah (Arabic)', 'ابن باز: أعمال مناسك العمرة'], u: 'https://binbaz.org.sa/articles/196' }, ifta: { t: ['Dar al-Ifta, Egypt: ʿumrah rulings and rites', 'دار الإفتاء المصرية: أحكام العمرة ومناسكها (بالإنجليزية)'], u: DA + 'en/article/details/103/the-umrah-rulings-and-rites' },
+  baz: { t: ['Ibn Baz: the acts of ʿumrah (Arabic)', 'ابن باز: أعمال مناسك العمرة'], u: 'https://binbaz.org.sa/articles/196/' + encodeURIComponent('اعمال-مناسك-العمرة') }, ifta: { t: ['Dar al-Ifta, Egypt: ʿumrah rulings and rites', 'دار الإفتاء المصرية: أحكام العمرة ومناسكها (بالإنجليزية)'], u: DA + 'en/article/details/103/the-umrah-rulings-and-rites' },
   pillars: { t: ['Dar al-Ifta, Egypt: pillars and required acts (Arabic)', 'دار الإفتاء المصرية: أركان العمرة وواجباتها'], u: DA + 'ar/fatwa/details/20047' }, talend: { t: ['Dar al-Ifta, Egypt: when the talbiyah ends (Arabic)', 'دار الإفتاء المصرية: وقت انتهاء التلبية في العمرة'], u: DA + 'ar/fatwa/details/21867' },
   wudu: { t: ['Dar al-Ifta, Egypt: losing wudu during the tawaf (Arabic)', 'دار الإفتاء المصرية: انتقاض الوضوء أثناء الطواف'], u: DA + 'ar/FatwaResearch/details/185' }, period: { t: ['Dar al-Ifta, Egypt: ʿumrah during a period (Arabic)', 'دار الإفتاء المصرية: أداء العمرة للحائض'], u: DA + 'ar/FatwaResearch/details/93' }, ihram: { t: ['Dar al-Ifta, Egypt: what ihram forbids (Arabic)', 'دار الإفتاء المصرية: محظورات الإحرام'], u: DA + 'ar/Fatwa/Details/23945' },
   forbid: { t: ['Dorar: what ihram forbids (Arabic)', 'الدرر السنية: محظورات الإحرام'], u: DR + '2950' }, forgot: { t: ['Dorar: forbidden things done by mistake (Arabic)', 'الدرر السنية: فعل المحظور نسيانًا أو جهلًا'], u: DR + '2953' }, allow: { t: ['Dorar: what is allowed in ihram (Arabic)', 'الدرر السنية: ما يباح للمحرم'], u: DR + '2980' }, talb2: { t: ['Dorar: the talbiyah (Arabic)', 'الدرر السنية: التلبية'], u: DR + '2935' },
@@ -82,7 +87,7 @@ export const STEPS: Step[] = [
   ], care: [{ t: ['If something was left out or went wrong, ask a scholar before you leave Makkah.', 'إن نقص شيء من العمرة أو وقع فيها خطأ، فاسأل أهل العلم قبل أن تغادر مكة.'] }], src: ['baz', 'ifta', 'moh', 'leave'] },
 ];
 /** questions that come up on the way. s: the step they belong to, -1 for the whole ʿumrah */
-export const ASK: { s: number; who?: Who; q: T; a: T; src: string[] }[] = [
+export const ASK: Ask[] = [
   { s: -1, q: ['Which parts are essential?', 'ما أركان العمرة؟'], a: ['All scholars agree on the tawaf. Most also count ihram and the saʿi as pillars, while the Hanafi school calls ihram a condition and the saʿi required. Only the Shafiʿi school counts cutting the hair as a pillar. The others call it required.', 'الطواف ركن بالإجماع. والإحرام والسعي ركنان عند الجمهور، وعند الحنفية الإحرام شرط والسعي واجب. وانفرد الشافعية بعدّ الحلق أو التقصير ركنًا، وهو واجب عند غيرهم.'], src: ['pillars', 'ifta'] },
   { s: 0, who: 'w', q: ['My period starts before the miqat', 'جاءني الحيض قبل الميقات'], a: ['Your ihram is valid. Wash, make the intention and say the talbiyah. In Makkah wait until you are pure, wash, then do the tawaf and the saʿi.', 'إحرامك صحيح. اغتسلي وانوي العمرة ولبّي. فإذا وصلتِ مكة فانتظري حتى تطهري، ثم اغتسلي وطوفي واسعي.'], src: ['aisha', 'haid', 'baz'] },
   { s: 0, who: 'w', q: ['May I cover my face in ihram?', 'هل أغطي وجهي في الإحرام؟'], a: ['A niqab is forbidden in ihram. Ibn Baz says that she covers her face and hands with another garment when unrelated men are near. The report from ʿAʾishah about this is graded weak by al-Albani.', 'النقاب ممنوع في الإحرام. وقال ابن باز: تغطي وجهها وكفيها عن الرجال غير المحارم بغير النقاب والقفازين. والحديث المروي عن عائشة في ذلك ضعّفه الألباني.'], src: ['niqab', 'baz', 'face'] },
@@ -103,7 +108,7 @@ export const ASK: { s: number; who?: Who; q: T; a: T; src: string[] }[] = [
   { s: 6, who: 'm', q: ['I changed clothes before cutting my hair', 'لبست ملابسي قبل الحلق أو التقصير'], a: ['Put the ihram clothing back on, cut the hair, then change. If it happened because you forgot or did not know, nothing is owed, says Ibn Baz.', 'اخلع ملابسك والبس الإحرام، ثم احلق أو قصّر، ثم البسها. ولا شيء عليك إن كنت ناسيًا أو جاهلًا، كما أفتى ابن باز.'], src: ['late'] },
 ];
 /** before the journey */
-export const READY: { t: T; d?: T; src?: string }[] = [
+export const READY: Ready[] = [
   { t: ['Book the ʿumrah permit in Nusuk', 'احجز تصريح العمرة من منصة نسك'], d: ['Check there which visa, permit and times apply to you.', 'وراجع فيها ما يخصّك من التأشيرة والتصريح والمواعيد.'], src: 'nusuk' },
   { t: ['Get the meningitis vaccine (ACYW)', 'خذ لقاح الحمى الشوكية (ACYW)'], d: ['Required from every country, at least 10 days before arrival. A conjugate vaccine counts for 5 years, a polysaccharide vaccine for 3. Take the certificate with you.', 'وهو مطلوب من القادمين من كل الدول، قبل الوصول بعشرة أيام على الأقل. ويُقبل اللقاح المقترن خمس سنوات، والمتعدد السكاريد ثلاث سنوات. واحمل الشهادة معك.'], src: 'health' },
   { t: ['Check the other vaccines for your country', 'راجع اللقاحات الأخرى المطلوبة من بلدك'], d: ['Polio, yellow fever or COVID-19 are required from some countries and groups. The rules read here are those of 1447H (2026), so look for a newer edition.', 'مثل شلل الأطفال والحمى الصفراء وكوفيد 19 لبعض الدول والفئات. وقد اعتمدنا هنا اشتراطات 1447هـ (2026)، فابحث عن أحدث إصدار.'], src: 'health' },
