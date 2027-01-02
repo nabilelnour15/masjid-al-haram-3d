@@ -51,7 +51,7 @@ The online version is rebuilt from the `main` branch of this repository, so it c
 - An ʿumrah guide in eight steps, with the words said at each step, separate points for men and women, checklists, counters and short answers for when something goes wrong
 - A Hajj guide in nine steps, from the arrival to the farewell tawaf: for tamattuʿ, qiran or ifrad, with the dates of the next Hajj, a map of the holy places drawn to scale, photographs, a pebble counter for each day and answers for when something goes wrong
 - A source link for the rulings in both guides
-- A **voice guide** in Arabic and English: it reads each step and its duʿāʾs, and speaks at each place during tawaf and saʿi. It stays silent until you switch it on
+- A **voice guide** in Arabic and English, for the ʿumrah and the Hajj: it reads each step and its duʿāʾs, and speaks at each place during tawaf and saʿi. It stays silent until you switch it on
 - **Walk in and see it**: the first sight of the Kaaba, with the duʿāʾs reported for that moment and an honest note on how strong the reports are
 
 **Set the scene**
@@ -194,7 +194,7 @@ Known gaps:
 - The plan of the King Fahd expansion and of the halls around the courtyard is measured on the public guide map. Heights, ceilings, lamps and service rooms are estimated.
 - The main gates are all built in the manner of the King Abdullah Gate. In reality the older ones differ in detail. The doorways of the smaller gates have an estimated form; their numbers and places follow the guide map.
 - The plan of the first floor is measured on the same map; its ceilings, lamps, carpets and screens are estimated.
-- The voice of the guide is a **computer voice** (Google Gemini TTS), not a reciter. It does not recite the Quran; it only names the verses. Its pronunciation of the duʿāʾs has not been checked by a person yet, so learn the words from the text or from a teacher. Some English lines are read by the voice of your own device.
+- The voice of the guide is a **computer voice** (Google Gemini TTS), not a reciter. It does not recite the Quran; it only names the verses. Its pronunciation of the duʿāʾs has not been checked by a person yet, so learn the words from the text or from a teacher. All lines of both guides are recorded. If a recording does not load, the voice of your own device reads the line.
 - Of the northern expansion only the ground floor can be walked on. Its plan is measured on the public guide map; the heights of the galleries, the inner doors and the number of lamps are estimated. The bands and roundels that carry sacred text in reality are left plain.
 - The order of windows and doors along the outer walls is estimated.
 - Barriers, lanes, carpets and women's prayer places change often in reality.

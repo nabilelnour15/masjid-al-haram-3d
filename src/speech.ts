@@ -1,5 +1,6 @@
 import D from './data/dhikr.json';
 import { STEPS, T, Who, Way, Say, Act, Step } from './data/umrah';
+import { HSTEPS } from './data/hajj';
 /** Everything the voice guide says, made from the texts of the guide, so that what is heard is what is written. Pure data: tools/voice.mjs reads the same lists to have them spoken.
  *  Verses of the Quran are only named. No made voice recites them. */
 export type L = 'en' | 'ar'; export type Clip = { id: string; l: L; t: string; dua?: boolean };
@@ -44,8 +45,9 @@ export function wayLines(kind: 'tawaf' | 'sai', place: string, n: number, l: L, 
 }
 /** the first sight of the Kaaba */
 export function sightLines(l: L): Clip[] { const a = STEPS.find(s => s.go === 'gate')!.acts.find(a => a.sight)!; return [clip(l, l === 'ar' ? 'هذه الكعبة المشرّفة.' : 'This is the Kaaba.'), clip(l, g(a.t, l)), ...words(a, l).map(({ say: _, ...c }) => c)]; }
-/** every clip there is, once: the list for whoever speaks them */
-export function allClips(): Clip[] {
+/** every clip there is, once: the list for whoever speaks them. only: the lines of one guide */
+export function allClips(only?: 'umrah' | 'hajj'): Clip[] {
   const m = new Map<string, Clip>(), put = (q: Line[]) => q.forEach(({ act: _, say: __, ...c }) => m.set(c.id, c));
-  for (const l of ['ar', 'en'] as const) { for (const w of ['', 'm', 'w'] as const) { STEPS.forEach((_, i) => put(stepLines(i, l, w))); for (let n = 1; n <= 7; n++) for (const p of ['Level with the Black Stone', 'Passing the door of the Kaaba', 'Around the Hijr Ismail', 'Yemeni corner', 'Between the Yemeni corner and the Black Stone', 'end']) put(wayLines('tawaf', p, n, l, w)); for (let n = 1; n <= 7; n++) for (const p of ['hill', 'green', 'end']) put(wayLines('sai', p, n, l, w)); } put(sightLines(l)); } return [...m.values()];
+  if (only !== 'hajj') for (const l of ['ar', 'en'] as const) { for (const w of ['', 'm', 'w'] as const) { STEPS.forEach((_, i) => put(stepLines(i, l, w))); for (let n = 1; n <= 7; n++) for (const p of ['Level with the Black Stone', 'Passing the door of the Kaaba', 'Around the Hijr Ismail', 'Yemeni corner', 'Between the Yemeni corner and the Black Stone', 'end']) put(wayLines('tawaf', p, n, l, w)); for (let n = 1; n <= 7; n++) for (const p of ['hill', 'green', 'end']) put(wayLines('sai', p, n, l, w)); } put(sightLines(l)); }
+  if (only !== 'umrah') for (const l of ['ar', 'en'] as const) { for (const w of ['', 'm', 'w'] as const) for (const k of ['t', 'q', 'i'] as const) HSTEPS.forEach((_, i) => put(stepLines(i, l, w, HSTEPS, k))); put(wayLines('sai', 'end', 7, l, '', true)); } return [...m.values()];
 }

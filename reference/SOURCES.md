@@ -549,6 +549,7 @@ Gate numbers where sources disagree: Al-Fath 30 and Umrah 40 on the guide map, 4
 | Duʿāʾ at Zamzam, reported from Ibn ʿAbbas | [Islamweb](https://www.islamweb.net/ar/fatwa/101955), [IslamQA 150368](https://islamqa.info/ar/answers/150368) (Arabic) | |
 | Duʿāʾ on leaving the mosque | [Sahih Muslim 713, Dorar](https://dorar.net/h/GKFx5lgu) (Arabic) | |
 | Voice of the guide, 163 lines | [Google AI Studio](https://aistudio.google.com/generate-speech), Gemini 3.8 Flash TTS, voice "Elio", made 2026-12-30 | Computer voice. Made with the free access of the owner's account |
+| Voice of both guides, 246 more lines (the Hajj, and the English ʿumrah lines that were missing) | [Google AI Studio](https://aistudio.google.com/generate-speech), Gemini 3.8 Flash TTS, voice "Elio", made 2027-01-02 | Computer voice. Made with the free access of the owner's account |
 
 ### The Hajj guide (pages opened on 1 and 2 January 2027)
 Every page is linked at its step in the app. All addresses stand in `src/data/hajj.ts`.
